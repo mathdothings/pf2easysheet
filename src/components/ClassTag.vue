@@ -21,21 +21,35 @@ onMounted(() => {
             style.value = {
                 backGroundColor: 'bg-green-100',
                 color: 'text-green-800',
-                icon: 'lucide-extended:paw-print-filled'
+                icon: 'game-icons:bear-head'
             };
             break;
         case 'mage':
             style.value = {
                 backGroundColor: 'bg-blue-100',
                 color: 'text-blue-800',
-                icon: 'lucide-extended:book-text-filled'
+                icon: 'game-icons:pointy-hat'
             };
             break;
         case 'sorcerer':
             style.value = {
                 backGroundColor: 'bg-purple-100',
                 color: 'text-purple-800',
-                icon: 'lucide-extended:wand-sparkles-filled'
+                icon: 'game-icons:rough-wound'
+            };
+            break;
+        case 'warrior':
+            style.value = {
+                backGroundColor: 'bg-red-100',
+                color: 'text-red-800',
+                icon: 'game-icons:relic-blade'
+            };
+            break;
+        case 'rogue':
+            style.value = {
+                backGroundColor: 'bg-orange-100',
+                color: 'text-orange-800',
+                icon: 'game-icons:plain-dagger'
             };
             break;
         default:

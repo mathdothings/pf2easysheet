@@ -7,7 +7,10 @@ import ClassTag from './ClassTag.vue';
 
 defineProps({
     name: String,
-    action: Number,
+    action: {
+        type: Number,
+        default: null
+    },
     traditions: Array,
     source: String,
     description: String,
@@ -27,7 +30,7 @@ defineProps({
         <div class="flex items-center justify-between mb-2">
             <div class="flex items-center gap-2">
                 <div class="flex items-center justify-center gap-1">
-                    <Action :value="action" />
+                    <Action v-if="action" :value="action" />
                     <h3 class="font-bold">{{ name }}</h3>
                 </div>
                 <Tag prefix="Spell " :content="level" />

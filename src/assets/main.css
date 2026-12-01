@@ -7,4 +7,5 @@
 
 * {
     font-family: var(--font-main);
+    outline: none;
 }
