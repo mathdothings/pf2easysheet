@@ -1,4 +1,5 @@
 <script setup>
+import { computed, ref } from 'vue';
 import Menu from '@/components/Menu.vue';
 import Spell from '@/components/Spell.vue';
 
@@ -53,16 +54,51 @@ const spells = [
         reference: 'Player Core pg. 331'
     }
 ];
+
+const searchQuery = ref('');
+const selectedLevel = ref('');
+const sortAscending = ref(true);
+
+const levels = computed(() =>
+    [...new Set(spells.map((spell) => spell.level))].sort((a, b) => {
+        if (a === 'Cantrip') return -1;
+        if (b === 'Cantrip') return 1;
+        return Number(a) - Number(b);
+    })
+);
+
+const filteredSpells = computed(() => {
+    const query = searchQuery.value.trim().toLocaleLowerCase();
+
+    return spells
+        .filter((spell) => {
+            const matchesName = spell.name.toLocaleLowerCase().includes(query);
+            const matchesLevel =
+                !selectedLevel.value || spell.level === selectedLevel.value;
+
+            return matchesName && matchesLevel;
+        })
+        .sort((a, b) =>
+            a.name.localeCompare(b.name) * (sortAscending.value ? 1 : -1)
+        );
+});
 </script>
 
 <template>
     <div class="flex flex-col min-h-dvh text-neutral-800">
         <header class="sticky top-0 z-10">
-            <Menu />
+            <Menu
+                :query="searchQuery"
+                :level="selectedLevel"
+                :levels="levels"
+                :sort-ascending="sortAscending"
+                @update:query="searchQuery = $event"
+                @update:level="selectedLevel = $event"
+                @toggle-sort="sortAscending = !sortAscending" />
         </header>
         <main class="flex flex-col flex-1 gap-2 my-2">
             <Spell
-                v-for="spell in spells"
+                v-for="spell in filteredSpells"
                 :key="spell.name"
                 :name="spell.name"
                 :action="spell.action"
@@ -78,6 +114,9 @@ const spells = [
                 :heightenedGrowth="spell.heightenedGrowth"
                 :defense="spell.defense"
                 :reference="spell.reference" />
+            <p v-if="filteredSpells.length === 0" class="mx-4 text-sm text-neutral-500">
+                No spells match your filters.
+            </p>
         </main>
         <!-- <footer>Rodapé</footer> -->
     </div>

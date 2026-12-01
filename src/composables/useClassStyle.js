@@ -4,12 +4,12 @@ const STYLES = {
     druid: {
         backgroundColor: 'bg-green-100',
         color: 'text-green-800',
-        icon: 'game-icons:bear-head'
+        icon: 'game-icons:cherry'
     },
     druida: {
         backgroundColor: 'bg-green-100',
         color: 'text-green-800',
-        icon: 'game-icons:bear-head'
+        icon: 'game-icons:cherry'
     },
     mage: {
         backgroundColor: 'bg-blue-100',
