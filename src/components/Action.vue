@@ -1,10 +1,7 @@
 <script setup>
 import { Icon } from '@iconify/vue';
 defineProps({
-    value: {
-        type: Number,
-        required: true
-    }
+    value: String
 });
 </script>
 

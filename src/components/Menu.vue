@@ -10,7 +10,7 @@ import Searchbar from './Searchbar.vue';
                 <Icon
                     icon="lucide-extended:circle-user-filled"
                     class="size-7" />
-                Wigglif
+                <p class="text-sm">Wigglif</p>
             </div>
             <Searchbar />
         </div>
