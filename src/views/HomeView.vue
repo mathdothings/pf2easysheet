@@ -20,6 +20,23 @@ const spells = [
         reference: 'Player Core pg. 328'
     },
     {
+        name: 'Gouging Claw',
+        action: '2',
+        level: 'Cantrip',
+        traditions: ['Arcane', 'Primal'],
+        tags: ['Attack', 'Cantrip', 'Concentrate', 'Manipulate', 'Morph'],
+        source: 'Druid',
+        defense: 'AC',
+        range: 'touch',
+        target: '1 creature',
+        description:
+            "You temporarily morph your limb into a clawed appendage. Make a melee spell attack roll against your target's AC. If you hit, you deal your choice of 2d6 slashing damage or 2d6 piercing damage, plus 2 persistent bleed damage. On a critical success, you deal double damage and double bleed damage.",
+        heightenedGrowth: 1,
+        heightenedContent:
+            'The damage increases by 1d6 and the persistent bleed damage increases by 1.',
+        reference: 'Player Core pg. 333'
+    },
+    {
         name: 'Fireball',
         action: '2',
         level: '3',
