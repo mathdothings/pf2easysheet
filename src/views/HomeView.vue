@@ -1,0 +1,44 @@
+<script setup>
+import AppLogo from '@/components/AppLogo.vue';
+import NavigationMenu from '@/components/NavigationMenu.vue';
+import Spell from '@/components/Spell.vue';
+</script>
+
+<template>
+    <div class="flex flex-col min-h-screen space-y-2 text-neutral-800">
+        <header>
+            <NavigationMenu />
+        </header>
+        <main class="flex flex-col flex-1 gap-2">
+            <Spell
+                name="Fireball"
+                :action="2"
+                :traditions="['Arcane', 'Primal']"
+                source="Druid"
+                defense="basic Reflex"
+                range="500 feet"
+                area="20-foot burst"
+                heightened-content="The damage increases by 2d6."
+                :heightened-growth="1"
+                description="A roaring blast of fire detonates at a spot you designate, dealing 6d6 fire damage."
+                level="3"
+                :tags="['Concentrate', 'Fire', 'Manipulate']"
+                reference="Player Core p. 331" />
+            <Spell
+                name="Fireball"
+                :action="2"
+                :traditions="['Arcane', 'Primal']"
+                source="Druid"
+                defense="basic Reflex"
+                range="500 feet"
+                area="20-foot burst"
+                heightened-content="The damage increases by 2d6."
+                :heightened-growth="1"
+                description="A roaring blast of fire detonates at a spot you designate, dealing 6d6 fire damage."
+                level="3"
+                :tags="['Concentrate', 'Fire', 'Manipulate']"
+                reference="Player Core p. 331" />
+        </main>
+        <!-- <footer>Rodapé</footer> -->
+    </div>
+</template>
