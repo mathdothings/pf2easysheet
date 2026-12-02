@@ -82,51 +82,56 @@ function clearFilter() {
             @click.self="filterDialog.close()"
             class="m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl bg-neutral-900 p-5 text-white shadow-xl backdrop:bg-black/60">
             <form class="flex flex-col gap-4" @submit.prevent="applyFilter">
-                <h2 class="text-lg font-semibold">Filter spells</h2>
+                <div class="flex items-center gap-2">
+                    <Icon icon="lucide:sliders-horizontal" class="size-7" />
+                    <h2 class="text-lg font-semibold">Filtros</h2>
+                </div>
                 <label class="flex flex-col gap-1 text-sm">
-                    Filter by
+                    Filtrar por
                     <select
                         v-model="draftType"
                         class="rounded-2xl bg-neutral-800 px-3 py-2"
                         @change="draftValue = ''">
-                        <option value="name">Name</option>
-                        <option value="level">Level</option>
-                        <option value="tag">Tag</option>
+                        <option value="name">Nome</option>
+                        <option value="level">Nível</option>
+                        <option value="tag">Traço</option>
                     </select>
                 </label>
 
                 <label
                     v-if="draftType === 'name'"
                     class="flex flex-col gap-1 text-sm">
-                    Name
+                    Nome
                     <input
                         v-model="draftValue"
                         type="search"
-                        placeholder="Enter a spell name"
-                        class="rounded-xl bg-neutral-800 px-3 py-2 placeholder:text-neutral-400" />
+                        placeholder="Nome da magia"
+                        class="rounded-2xl bg-neutral-800 px-3 py-2 placeholder:text-neutral-400" />
                 </label>
                 <label
                     v-else-if="draftType === 'level'"
                     class="flex flex-col gap-1 text-sm">
-                    Level
+                    Nível
                     <select
                         v-model="draftValue"
                         class="rounded-2xl bg-neutral-800 px-3 py-2">
-                        <option value="">Select a level</option>
+                        <option value="">Selecione o nível</option>
                         <option
                             v-for="level in levels"
                             :key="level"
                             :value="level">
-                            {{ level === 'Cantrip' ? level : `Level ${level}` }}
+                            {{
+                                level === 'Truque 1' ? level : `Nível ${level}`
+                            }}
                         </option>
                     </select>
                 </label>
                 <label v-else class="flex flex-col gap-1 text-sm">
-                    Tag
+                    Traço
                     <select
                         v-model="draftValue"
                         class="rounded-2xl bg-neutral-800 px-3 py-2">
-                        <option value="">Select a tag</option>
+                        <option value="">Selecione o traço</option>
                         <option v-for="tag in tags" :key="tag" :value="tag">
                             {{ tag }}
                         </option>
@@ -138,12 +143,12 @@ function clearFilter() {
                         type="button"
                         class="rounded-2xl bg-neutral-800 px-3 py-2 text-sm"
                         @click="clearFilter">
-                        Clear
+                        Limpar
                     </button>
                     <button
                         type="submit"
-                        class="rounded-xl bg-white px-3 py-2 text-sm text-neutral-900">
-                        Apply
+                        class="rounded-2xl bg-white px-3 py-2 text-sm text-neutral-900">
+                        Aplicar
                     </button>
                 </div>
             </form>

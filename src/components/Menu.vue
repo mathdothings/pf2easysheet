@@ -40,10 +40,10 @@ defineEmits(['apply-filter', 'update:section', 'toggle-sort']);
                     <Icon
                         icon="lucide-extended:circle-user-filled"
                         class="size-7" />
-                    <p class="text-sm">Wigglif</p>
+                    <p class="text-sm font-bold">Wigglif</p>
                 </div>
-                <p class="text-sm bg-white px-3 py-1 text-black rounded-2xl">
-                    Druid
+                <p class="text-sm bg-white px-4 py-1 text-black rounded-2xl">
+                    Druida
                 </p>
             </div>
             <div class="flex items-center justify-between">
@@ -58,7 +58,7 @@ defineEmits(['apply-filter', 'update:section', 'toggle-sort']);
                         "
                         :aria-pressed="section === 'spells'"
                         @click="$emit('update:section', 'spells')">
-                        Spells
+                        Magias
                     </button>
                     <button
                         type="button"
@@ -70,7 +70,7 @@ defineEmits(['apply-filter', 'update:section', 'toggle-sort']);
                         "
                         :aria-pressed="section === 'traits'"
                         @click="$emit('update:section', 'traits')">
-                        Traits
+                        Talentos
                     </button>
                 </div>
                 <Searchbar

@@ -15,26 +15,10 @@ const spells = [
         range: '9 metros',
         target: '1 ou 2 criaturas',
         description:
-            'An arc of lightning leaps from one target to another. Each target takes 2d4 electricity damage with a basic Reflex save.',
+            'Um arco de relâmpago salta de um alvo para outro. Cada alvo sofre 2d4 de dano de eletricidade, com direito a um salvamento básico de Reflexos.',
         heightenedGrowth: 1,
         heightenedContent: 'O dano aumenta em 1d4.',
-        reference: 'Player Core pg. 328'
-    },
-    {
-        name: 'Electric Arc',
-        action: '2',
-        level: 'Cantrip',
-        traditions: ['Arcane', 'Primal'],
-        tags: ['Cantrip', 'Concentrate', 'Electricity', 'Manipulate'],
-        source: 'Druid',
-        defense: 'basic Reflex',
-        range: '30 feet',
-        target: '1 or 2 creatures',
-        description:
-            'An arc of lightning leaps from one target to another. Each target takes 2d4 electricity damage with a basic Reflex save.',
-        heightenedGrowth: 1,
-        heightenedContent: 'The damage increases by 1d4.',
-        reference: 'Player Core pg. 328'
+        reference: 'Livro do Jogador p. 316'
     },
     {
         name: 'Gouging Claw',
@@ -153,11 +137,11 @@ function applyFilter(filter) {
                 <p
                     v-if="filteredSpells.length === 0"
                     class="mx-4 text-sm text-neutral-500">
-                    No spells match your filters.
+                    Nenhuma magia encontrada.
                 </p>
             </template>
             <p v-else class="mx-4 text-sm text-neutral-500">
-                Trait browsing will be available here.
+                Talentos estarão disponíveis em breve.
             </p>
         </main>
         <!-- <footer>Rodapé</footer> -->

@@ -43,7 +43,7 @@ defineProps({
                     <Action v-if="action" :value="action" />
                     <h3 class="font-bold">{{ name }}</h3>
                 </div>
-                <Tag prefix="Spell " :content="level" />
+                <Tag :content="level" />
             </div>
             <ClassTag :source="source" color="bg-green-100" />
         </div>
