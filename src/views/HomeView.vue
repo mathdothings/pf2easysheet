@@ -133,7 +133,7 @@ function applyFilter(filter) {
             <template v-if="selectedSection === 'spells'">
                 <p
                     class="ml-2 text-white text-xs bg-black px-3 py-1 rounded-2xl italic w-fit">
-                    Lista de Magias
+                    Magias
                 </p>
                 <Spell
                     v-for="spell in filteredSpells"
@@ -163,9 +163,14 @@ function applyFilter(filter) {
                     Nenhuma magia encontrada.
                 </p>
             </template>
-            <p v-else class="mx-4 text-sm text-neutral-500">
-                Talentos estarão disponíveis em breve.
-            </p>
+
+            <template v-else class="mx-4 text-sm text-neutral-500">
+                <p
+                    class="ml-2 text-white text-xs bg-black px-3 py-1 rounded-2xl italic w-fit">
+                    Talentos
+                </p>
+                <p class="ml-2">Talentos estarão disponíveis em breve.</p>
+            </template>
         </main>
         <!-- <footer>Rodapé</footer> -->
     </div>
