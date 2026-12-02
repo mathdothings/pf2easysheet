@@ -65,12 +65,12 @@ const activeFilter = ref({ type: 'name', value: '' });
 const sortAscending = ref(true);
 const selectedSection = ref('spells');
 
+function compareSpellLevels(a, b) {
+    return Number(a) - Number(b);
+}
+
 const levels = computed(() =>
-    [...new Set(spells.map((spell) => spell.level))].sort((a, b) => {
-        if (a === 'Cantrip') return -1;
-        if (b === 'Cantrip') return 1;
-        return Number(a) - Number(b);
-    })
+    [...new Set(spells.map((spell) => spell.level))].sort(compareSpellLevels)
 );
 
 const tags = computed(() =>
@@ -96,14 +96,22 @@ const filteredSpells = computed(() => {
                 (tag) => tag.toLocaleLowerCase() === filterValue
             );
         })
-        .sort(
-            (a, b) =>
+        .sort((a, b) => {
+            if (!filterValue) {
+                const levelOrder = compareSpellLevels(a.level, b.level);
+                if (levelOrder !== 0) return levelOrder;
+                return a.name.localeCompare(b.name);
+            }
+
+            return (
                 a.name.localeCompare(b.name) * (sortAscending.value ? 1 : -1)
-        );
+            );
+        });
 });
 
 function applyFilter(filter) {
     activeFilter.value = filter;
+    if (!filter.value.trim()) sortAscending.value = true;
 }
 </script>
 
@@ -123,6 +131,10 @@ function applyFilter(filter) {
         </header>
         <main class="flex flex-col flex-1 gap-2 my-2">
             <template v-if="selectedSection === 'spells'">
+                <p
+                    class="ml-2 text-white text-xs bg-black px-3 py-1 rounded-2xl italic w-fit">
+                    Lista de Magias
+                </p>
                 <Spell
                     v-for="spell in filteredSpells"
                     :key="spell.name"

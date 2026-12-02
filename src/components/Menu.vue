@@ -50,7 +50,7 @@ defineEmits(['apply-filter', 'update:section', 'toggle-sort']);
                 <div class="flex items-center gap-2">
                     <button
                         type="button"
-                        class="rounded-2xl px-3 py-1 text-xs"
+                        class="rounded-2xl p-3 text-xs"
                         :class="
                             section === 'spells'
                                 ? 'bg-neutral-700'
@@ -58,11 +58,11 @@ defineEmits(['apply-filter', 'update:section', 'toggle-sort']);
                         "
                         :aria-pressed="section === 'spells'"
                         @click="$emit('update:section', 'spells')">
-                        Magias
+                        <Icon icon="game-icons:bookmarklet" class="size-5" />
                     </button>
                     <button
                         type="button"
-                        class="rounded-2xl px-3 py-1 text-xs"
+                        class="rounded-2xl p-3 text-xs"
                         :class="
                             section === 'traits'
                                 ? 'bg-neutral-700'
@@ -70,7 +70,7 @@ defineEmits(['apply-filter', 'update:section', 'toggle-sort']);
                         "
                         :aria-pressed="section === 'traits'"
                         @click="$emit('update:section', 'traits')">
-                        Talentos
+                        <Icon icon="game-icons:biceps" class="size-5" />
                     </button>
                 </div>
                 <Searchbar
