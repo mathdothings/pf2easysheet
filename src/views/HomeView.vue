@@ -35,6 +35,12 @@ const spells = [
         heightenedGrowth: 2,
         heightenedContent:
             'O dano inicial aumenta em 2d8 e o dano persistente de ácido aumenta em 1d6.',
+        criticalSuccess: 'A criatura não é afetada.',
+        success:
+            'A criatura sofre metade do dano, nenhum dano persistente, e a garra a move até 1,5 metro em uma direção da sua escola.',
+        fail: 'A criatura sofre o dano inteiro e o dano persistente, e a garra move-se até 3 metros em uma direção da sua escolha.',
+        criticalFail:
+            'A criatura sofre o dobro do dano e o dano persistente total, e a garra a move até 6 metros em uma direção a sua escolha.',
         reference: 'Livro do Jogador p. 315'
     },
     {
@@ -134,6 +140,10 @@ function applyFilter(filter) {
                     :heightenedContent="spell.heightenedContent"
                     :heightenedGrowth="spell.heightenedGrowth"
                     :defense="spell.defense"
+                    :fail="spell.fail"
+                    :critical-fail="spell.criticalFail"
+                    :success="spell.success"
+                    :critical-success="spell.criticalSuccess"
                     :reference="spell.reference" />
                 <p
                     v-if="filteredSpells.length === 0"

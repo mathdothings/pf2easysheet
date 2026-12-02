@@ -1,4 +1,6 @@
 <script setup>
+import DescriptionSeparator from './DescriptionSeparator.vue';
+
 defineProps({
     description: {
         type: String,
@@ -7,7 +9,7 @@ defineProps({
 });
 </script>
 <template>
-    <div class="bg-neutral-100 h-0.5 border border-neutral-100"></div>
+    <DescriptionSeparator />
     <p class="text-sm italic">{{ description }}</p>
-    <div class="bg-neutral-100 h-0.5 border border-neutral-100"></div>
+    <DescriptionSeparator />
 </template>

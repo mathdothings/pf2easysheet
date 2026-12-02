@@ -4,8 +4,10 @@ import Tag from './Tag.vue';
 import Description from './Description.vue';
 import Heightened from './Heightened.vue';
 import ClassTag from './ClassTag.vue';
+import DescriptionSeparator from './DescriptionSeparator.vue';
+import { computed } from 'vue';
 
-defineProps({
+const props = defineProps({
     name: String,
     action: {
         type: String,
@@ -31,7 +33,32 @@ defineProps({
     heightenedContent: String,
     heightenedGrowth: Number,
     defense: String,
+    fail: {
+        type: String,
+        default: null
+    },
+    success: {
+        type: String,
+        default: null
+    },
+    criticalFail: {
+        type: String,
+        default: null
+    },
+    criticalSuccess: {
+        type: String,
+        default: null
+    },
     reference: String
+});
+
+const itHasDegreesOfSuccessOrFailure = computed(() => {
+    if (props.fail && props.fail.length > 0) return true;
+    if (props.criticalFail && props.criticalFail.length > 0) return true;
+    if (props.success && props.success.length > 0) return true;
+    if (props.criticalSuccess && props.criticalSuccess.length > 0) return true;
+
+    return false;
 });
 </script>
 
@@ -53,7 +80,7 @@ defineProps({
             <Tag v-for="tag in tags" :content="tag" />
         </div>
         <Description :description="description" />
-        <div class="flex items-center gap-1 text-xs">
+        <div class="flex flex-col items-start gap-1 text-xs">
             <p v-if="range">
                 <span class="font-bold">Alcance</span> {{ range }}
             </p>
@@ -61,10 +88,22 @@ defineProps({
             <p v-if="target">
                 <span class="font-bold">Alvo</span> {{ target }}
             </p>
+            <p class="text-xs" v-if="defense">
+                <span class="font-bold">Defesa</span> {{ defense }}
+            </p>
+            <DescriptionSeparator v-if="itHasDegreesOfSuccessOrFailure" />
+            <p v-if="success">
+                <span class="font-bold">Sucesso</span> {{ success }}
+            </p>
+            <p v-if="criticalSuccess">
+                <span class="font-bold">Sucesso Crítico</span>
+                {{ criticalSuccess }}
+            </p>
+            <p v-if="fail"><span class="font-bold">Falha</span> {{ fail }}</p>
+            <p v-if="criticalFail">
+                <span class="font-bold">Falha Crítica</span> {{ criticalFail }}
+            </p>
         </div>
-        <p class="text-xs" v-if="defense">
-            <span class="font-bold">Defesa</span> {{ defense }}
-        </p>
         <Heightened :content="heightenedContent" :growth="heightenedGrowth" />
         <div class="mt-3 ml-auto w-fit">
             <p class="text-xs italic">{{ reference }}</p>

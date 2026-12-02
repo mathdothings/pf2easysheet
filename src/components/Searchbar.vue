@@ -71,10 +71,9 @@ function clearFilter() {
             "
             @click="emit('toggle-sort')">
             <Icon
-                v-if="sortAscending"
-                icon="lucide:arrow-down-a-z"
-                class="size-5" />
-            <Icon v-else icon="lucide:arrow-up-a-z" class="size-5" />
+                icon="lucide:sort-asc"
+                class="size-5"
+                :class="{ 'rotate-180': !sortAscending }" />
         </button>
 
         <dialog
