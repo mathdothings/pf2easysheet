@@ -5,6 +5,22 @@ import Spell from '@/components/Spell.vue';
 
 const spells = [
     {
+        name: 'Arco Elétrico',
+        action: '2',
+        level: 'Truque 1',
+        traditions: ['Arcana', 'Primal'],
+        tags: ['Truque', 'Concentração', 'Eletricidade', 'Manuseio'],
+        source: 'Druida',
+        defense: 'Reflexos básico',
+        range: '9 metros',
+        target: '1 ou 2 criaturas',
+        description:
+            'An arc of lightning leaps from one target to another. Each target takes 2d4 electricity damage with a basic Reflex save.',
+        heightenedGrowth: 1,
+        heightenedContent: 'O dano aumenta em 1d4.',
+        reference: 'Player Core pg. 328'
+    },
+    {
         name: 'Electric Arc',
         action: '2',
         level: 'Cantrip',
@@ -55,9 +71,9 @@ const spells = [
     }
 ];
 
-const searchQuery = ref('');
-const selectedLevel = ref('');
+const activeFilter = ref({ type: 'name', value: '' });
 const sortAscending = ref(true);
+const selectedSection = ref('spells');
 
 const levels = computed(() =>
     [...new Set(spells.map((spell) => spell.level))].sort((a, b) => {
@@ -67,55 +83,81 @@ const levels = computed(() =>
     })
 );
 
+const tags = computed(() =>
+    [...new Set(spells.flatMap((spell) => spell.tags))].sort((a, b) =>
+        a.localeCompare(b)
+    )
+);
+
 const filteredSpells = computed(() => {
-    const query = searchQuery.value.trim().toLocaleLowerCase();
+    const filterValue = activeFilter.value.value.trim().toLocaleLowerCase();
 
     return spells
         .filter((spell) => {
-            const matchesName = spell.name.toLocaleLowerCase().includes(query);
-            const matchesLevel =
-                !selectedLevel.value || spell.level === selectedLevel.value;
+            if (!filterValue) return true;
 
-            return matchesName && matchesLevel;
+            if (activeFilter.value.type === 'name') {
+                return spell.name.toLocaleLowerCase().includes(filterValue);
+            }
+            if (activeFilter.value.type === 'level') {
+                return spell.level.toLocaleLowerCase() === filterValue;
+            }
+            return spell.tags.some(
+                (tag) => tag.toLocaleLowerCase() === filterValue
+            );
         })
-        .sort((a, b) =>
-            a.name.localeCompare(b.name) * (sortAscending.value ? 1 : -1)
+        .sort(
+            (a, b) =>
+                a.name.localeCompare(b.name) * (sortAscending.value ? 1 : -1)
         );
 });
+
+function applyFilter(filter) {
+    activeFilter.value = filter;
+}
 </script>
 
 <template>
     <div class="flex flex-col min-h-dvh text-neutral-800">
         <header class="sticky top-0 z-10">
             <Menu
-                :query="searchQuery"
-                :level="selectedLevel"
+                :filter-type="activeFilter.type"
+                :filter-value="activeFilter.value"
                 :levels="levels"
+                :tags="tags"
                 :sort-ascending="sortAscending"
-                @update:query="searchQuery = $event"
-                @update:level="selectedLevel = $event"
+                :section="selectedSection"
+                @apply-filter="applyFilter"
+                @update:section="selectedSection = $event"
                 @toggle-sort="sortAscending = !sortAscending" />
         </header>
         <main class="flex flex-col flex-1 gap-2 my-2">
-            <Spell
-                v-for="spell in filteredSpells"
-                :key="spell.name"
-                :name="spell.name"
-                :action="spell.action"
-                :level="spell.level"
-                :traditions="spell.traditions"
-                :source="spell.source"
-                :description="spell.description"
-                :tags="spell.tags"
-                :range="spell.range"
-                :target="spell.target"
-                :area="spell.area"
-                :heightenedContent="spell.heightenedContent"
-                :heightenedGrowth="spell.heightenedGrowth"
-                :defense="spell.defense"
-                :reference="spell.reference" />
-            <p v-if="filteredSpells.length === 0" class="mx-4 text-sm text-neutral-500">
-                No spells match your filters.
+            <template v-if="selectedSection === 'spells'">
+                <Spell
+                    v-for="spell in filteredSpells"
+                    :key="spell.name"
+                    :name="spell.name"
+                    :action="spell.action"
+                    :level="spell.level"
+                    :traditions="spell.traditions"
+                    :source="spell.source"
+                    :description="spell.description"
+                    :tags="spell.tags"
+                    :range="spell.range"
+                    :target="spell.target"
+                    :area="spell.area"
+                    :heightenedContent="spell.heightenedContent"
+                    :heightenedGrowth="spell.heightenedGrowth"
+                    :defense="spell.defense"
+                    :reference="spell.reference" />
+                <p
+                    v-if="filteredSpells.length === 0"
+                    class="mx-4 text-sm text-neutral-500">
+                    No spells match your filters.
+                </p>
+            </template>
+            <p v-else class="mx-4 text-sm text-neutral-500">
+                Trait browsing will be available here.
             </p>
         </main>
         <!-- <footer>Rodapé</footer> -->

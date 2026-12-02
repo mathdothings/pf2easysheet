@@ -1,16 +1,21 @@
 <script setup>
+import { ref } from 'vue';
 import { Icon } from '@iconify/vue';
 
-defineProps({
-    query: {
+const props = defineProps({
+    filterType: {
         type: String,
-        default: ''
+        default: 'name'
     },
-    level: {
+    filterValue: {
         type: String,
         default: ''
     },
     levels: {
+        type: Array,
+        default: () => []
+    },
+    tags: {
         type: Array,
         default: () => []
     },
@@ -20,41 +25,128 @@ defineProps({
     }
 });
 
-defineEmits(['update:query', 'update:level', 'toggle-sort']);
+const emit = defineEmits(['apply-filter', 'toggle-sort']);
+const filterDialog = ref(null);
+const draftType = ref('name');
+const draftValue = ref('');
+
+function openFilterDialog() {
+    draftType.value = props.filterType;
+    draftValue.value = props.filterValue;
+    filterDialog.value.showModal();
+}
+
+function applyFilter() {
+    emit('apply-filter', {
+        type: draftType.value,
+        value: draftValue.value
+    });
+    filterDialog.value.close();
+}
+
+function clearFilter() {
+    emit('apply-filter', {
+        type: draftType.value,
+        value: ''
+    });
+    filterDialog.value.close();
+}
 </script>
 
 <template>
-    <div class="flex flex-col gap-2">
-        <label class="sr-only" for="spell-search">Filter spells by name</label>
-        <div class="flex items-center gap-2 rounded-xl bg-neutral-800 px-3">
-            <input
-                id="spell-search"
-                type="search"
-                :value="query"
-                placeholder="Search spells..."
-                class="min-w-0 flex-1 bg-transparent py-2 text-sm placeholder:text-neutral-400"
-                @input="$emit('update:query', $event.target.value)" />
-            <Icon icon="lucide:search" class="size-5 shrink-0" />
-        </div>
-        <div class="flex gap-2">
-            <label class="sr-only" for="spell-level">Filter by spell level</label>
-            <select
-                id="spell-level"
-                :value="level"
-                class="min-w-0 flex-1 rounded-xl bg-neutral-800 px-3 py-2 text-sm"
-                @change="$emit('update:level', $event.target.value)">
-                <option value="">All levels</option>
-                <option v-for="spellLevel in levels" :key="spellLevel" :value="spellLevel">
-                    {{ spellLevel === 'Cantrip' ? spellLevel : `Level ${spellLevel}` }}
-                </option>
-            </select>
-            <button
-                type="button"
-                class="shrink-0 rounded-xl bg-neutral-800 px-3 py-2 text-sm"
-                :aria-label="sortAscending ? 'Sort spells Z to A' : 'Sort spells A to Z'"
-                @click="$emit('toggle-sort')">
-                Name {{ sortAscending ? 'A–Z' : 'Z–A' }}
-            </button>
-        </div>
+    <div class="flex items-center justify-end gap-2">
+        <button
+            type="button"
+            class="rounded-2xl bg-neutral-800 p-2"
+            aria-label="Open filters"
+            aria-haspopup="dialog"
+            @click="openFilterDialog">
+            <Icon icon="lucide:sliders-horizontal" class="size-5" />
+        </button>
+        <button
+            type="button"
+            class="rounded-2xl bg-neutral-800 px-3 py-2 text-sm"
+            :aria-label="
+                sortAscending ? 'Sort spells Z to A' : 'Sort spells A to Z'
+            "
+            @click="emit('toggle-sort')">
+            <Icon
+                v-if="sortAscending"
+                icon="lucide:arrow-down-a-z"
+                class="size-5" />
+            <Icon v-else icon="lucide:arrow-up-a-z" class="size-5" />
+        </button>
+
+        <dialog
+            ref="filterDialog"
+            @click.self="filterDialog.close()"
+            class="m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl bg-neutral-900 p-5 text-white shadow-xl backdrop:bg-black/60">
+            <form class="flex flex-col gap-4" @submit.prevent="applyFilter">
+                <h2 class="text-lg font-semibold">Filter spells</h2>
+                <label class="flex flex-col gap-1 text-sm">
+                    Filter by
+                    <select
+                        v-model="draftType"
+                        class="rounded-2xl bg-neutral-800 px-3 py-2"
+                        @change="draftValue = ''">
+                        <option value="name">Name</option>
+                        <option value="level">Level</option>
+                        <option value="tag">Tag</option>
+                    </select>
+                </label>
+
+                <label
+                    v-if="draftType === 'name'"
+                    class="flex flex-col gap-1 text-sm">
+                    Name
+                    <input
+                        v-model="draftValue"
+                        type="search"
+                        placeholder="Enter a spell name"
+                        class="rounded-xl bg-neutral-800 px-3 py-2 placeholder:text-neutral-400" />
+                </label>
+                <label
+                    v-else-if="draftType === 'level'"
+                    class="flex flex-col gap-1 text-sm">
+                    Level
+                    <select
+                        v-model="draftValue"
+                        class="rounded-2xl bg-neutral-800 px-3 py-2">
+                        <option value="">Select a level</option>
+                        <option
+                            v-for="level in levels"
+                            :key="level"
+                            :value="level">
+                            {{ level === 'Cantrip' ? level : `Level ${level}` }}
+                        </option>
+                    </select>
+                </label>
+                <label v-else class="flex flex-col gap-1 text-sm">
+                    Tag
+                    <select
+                        v-model="draftValue"
+                        class="rounded-2xl bg-neutral-800 px-3 py-2">
+                        <option value="">Select a tag</option>
+                        <option v-for="tag in tags" :key="tag" :value="tag">
+                            {{ tag }}
+                        </option>
+                    </select>
+                </label>
+
+                <div class="flex justify-between gap-2">
+                    <button
+                        type="button"
+                        class="rounded-2xl bg-neutral-800 px-3 py-2 text-sm"
+                        @click="clearFilter">
+                        Clear
+                    </button>
+                    <button
+                        type="submit"
+                        class="rounded-xl bg-white px-3 py-2 text-sm text-neutral-900">
+                        Apply
+                    </button>
+                </div>
+            </form>
+        </dialog>
     </div>
 </template>

@@ -3,11 +3,11 @@ import { Icon } from '@iconify/vue';
 import Searchbar from './Searchbar.vue';
 
 defineProps({
-    query: {
+    filterType: {
         type: String,
-        default: ''
+        default: 'name'
     },
-    level: {
+    filterValue: {
         type: String,
         default: ''
     },
@@ -15,17 +15,25 @@ defineProps({
         type: Array,
         default: () => []
     },
+    tags: {
+        type: Array,
+        default: () => []
+    },
     sortAscending: {
         type: Boolean,
         default: true
+    },
+    section: {
+        type: String,
+        default: 'spells'
     }
 });
 
-defineEmits(['update:query', 'update:level', 'toggle-sort']);
+defineEmits(['apply-filter', 'update:section', 'toggle-sort']);
 </script>
 
 <template>
-    <nav class="bg-black text-white rounded-b-2xl px-2 py-4 w-full">
+    <nav class="bg-black text-white px-2 py-4 w-full">
         <div class="mx-2 flex flex-col gap-3">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2">
@@ -34,16 +42,46 @@ defineEmits(['update:query', 'update:level', 'toggle-sort']);
                         class="size-7" />
                     <p class="text-sm">Wigglif</p>
                 </div>
-                <p>Druid</p>
+                <p class="text-sm bg-white px-3 py-1 text-black rounded-2xl">
+                    Druid
+                </p>
             </div>
-            <Searchbar
-                :query="query"
-                :level="level"
-                :levels="levels"
-                :sort-ascending="sortAscending"
-                @update:query="$emit('update:query', $event)"
-                @update:level="$emit('update:level', $event)"
-                @toggle-sort="$emit('toggle-sort')" />
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <button
+                        type="button"
+                        class="rounded-2xl px-3 py-1 text-xs"
+                        :class="
+                            section === 'spells'
+                                ? 'bg-neutral-700'
+                                : 'bg-neutral-900'
+                        "
+                        :aria-pressed="section === 'spells'"
+                        @click="$emit('update:section', 'spells')">
+                        Spells
+                    </button>
+                    <button
+                        type="button"
+                        class="rounded-2xl px-3 py-1 text-xs"
+                        :class="
+                            section === 'traits'
+                                ? 'bg-neutral-700'
+                                : 'bg-neutral-900'
+                        "
+                        :aria-pressed="section === 'traits'"
+                        @click="$emit('update:section', 'traits')">
+                        Traits
+                    </button>
+                </div>
+                <Searchbar
+                    :filter-type="filterType"
+                    :filter-value="filterValue"
+                    :levels="levels"
+                    :tags="tags"
+                    :sort-ascending="sortAscending"
+                    @apply-filter="$emit('apply-filter', $event)"
+                    @toggle-sort="$emit('toggle-sort')" />
+            </div>
         </div>
     </nav>
 </template>
