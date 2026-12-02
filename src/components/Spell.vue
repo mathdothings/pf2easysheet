@@ -43,7 +43,8 @@ defineProps({
                     <Action v-if="action" :value="action" />
                     <h3 class="font-bold">{{ name }}</h3>
                 </div>
-                <Tag :content="level" />
+                <Tag v-if="level === '0'" :content="'Truque'" />
+                <Tag v-else prefix="Magia " :content="level" />
             </div>
             <ClassTag :source="source" color="bg-green-100" />
         </div>
@@ -53,14 +54,16 @@ defineProps({
         </div>
         <Description :description="description" />
         <div class="flex items-center gap-1 text-xs">
-            <p v-if="range"><span class="font-bold">Range</span> {{ range }}</p>
-            <p v-if="area"><span class="font-bold">Area</span> {{ area }}</p>
+            <p v-if="range">
+                <span class="font-bold">Alcance</span> {{ range }}
+            </p>
+            <p v-if="area"><span class="font-bold">Área</span> {{ area }}</p>
             <p v-if="target">
-                <span class="font-bold">Target</span> {{ target }}
+                <span class="font-bold">Alvo</span> {{ target }}
             </p>
         </div>
         <p class="text-xs" v-if="defense">
-            <span class="font-bold">Defense</span> {{ defense }}
+            <span class="font-bold">Defesa</span> {{ defense }}
         </p>
         <Heightened :content="heightenedContent" :growth="heightenedGrowth" />
         <div class="mt-3 ml-auto w-fit">

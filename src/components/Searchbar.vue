@@ -120,9 +120,7 @@ function clearFilter() {
                             v-for="level in levels"
                             :key="level"
                             :value="level">
-                            {{
-                                level === 'Truque 1' ? level : `Nível ${level}`
-                            }}
+                            {{ level === '1' ? level : `Nível ${level}` }}
                         </option>
                     </select>
                 </label>

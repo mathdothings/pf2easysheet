@@ -7,7 +7,7 @@ const spells = [
     {
         name: 'Arco Elétrico',
         action: '2',
-        level: 'Truque 1',
+        level: '0',
         traditions: ['Arcana', 'Primal'],
         tags: ['Truque', 'Concentração', 'Eletricidade', 'Manuseio'],
         source: 'Druida',
@@ -18,40 +18,40 @@ const spells = [
             'Um arco de relâmpago salta de um alvo para outro. Cada alvo sofre 2d4 de dano de eletricidade, com direito a um salvamento básico de Reflexos.',
         heightenedGrowth: 1,
         heightenedContent: 'O dano aumenta em 1d4.',
-        reference: 'Livro do Jogador p. 316'
+        reference: 'Livro do Jogador p. 315'
     },
     {
-        name: 'Gouging Claw',
+        name: 'Aperto Ácido',
         action: '2',
-        level: 'Cantrip',
-        traditions: ['Arcane', 'Primal'],
-        tags: ['Attack', 'Cantrip', 'Concentrate', 'Manipulate', 'Morph'],
-        source: 'Druid',
-        defense: 'AC',
-        range: 'touch',
-        target: '1 creature',
+        level: '2',
+        traditions: ['Arcana', 'Primal'],
+        tags: ['Ácido', 'Concentração', 'Manuseio'],
+        source: 'Druida',
+        defense: 'Reflexos',
+        range: '36 metros',
+        target: '1 criatura',
         description:
-            "You temporarily morph your limb into a clawed appendage. Make a melee spell attack roll against your target's AC. If you hit, you deal your choice of 2d6 slashing damage or 2d6 piercing damage, plus 2 persistent bleed damage. On a critical success, you deal double damage and double bleed damage.",
-        heightenedGrowth: 1,
+            'Uma mão efêmera e com garras aperta o alvo, queimando-o com ácido mágico. O alvo sofre 2d8 de dano de ácido mais 1d6 de dano persistente de ácido, dependendo do salvamento de Reflexos. Quem estiver sofrendo do dano persistente de ácido desta magia sofre uma penalidade de -3 metros de Velocidade.',
+        heightenedGrowth: 2,
         heightenedContent:
-            'The damage increases by 1d6 and the persistent bleed damage increases by 1.',
-        reference: 'Player Core pg. 333'
+            'O dano inicial aumenta em 2d8 e o dano persistente de ácido aumenta em 1d6.',
+        reference: 'Livro do Jogador p. 315'
     },
     {
-        name: 'Fireball',
+        name: 'Bola de Fogo',
         action: '2',
         level: '3',
-        traditions: ['Arcane', 'Primal'],
-        tags: ['Concentrate', 'Fire', 'Manipulate'],
-        source: 'Druid',
-        defense: 'basic Reflex',
-        range: '500 feet',
-        area: '20-foot burst',
+        traditions: ['Arcana', 'Primal'],
+        tags: ['Concentração', 'Fogo', 'Manuseio'],
+        source: 'Druida',
+        defense: 'Reflexos básico',
+        range: '150 metros',
+        area: 'explosão de 6 metros',
         description:
-            'A roaring blast of fire detonates at a spot you designate, dealing 6d6 fire damage.',
+            'Uma feroz explosão de fogo detona em um local designado por você, causando 6d6 de dano de fogo.',
         heightenedGrowth: 1,
-        heightenedContent: 'The damage increases by 2d6.',
-        reference: 'Player Core pg. 331'
+        heightenedContent: 'O dano aumenta em 2d6.',
+        reference: 'Livro do Jogador p. 319'
     }
 ];
 
@@ -122,6 +122,7 @@ function applyFilter(filter) {
                     :key="spell.name"
                     :name="spell.name"
                     :action="spell.action"
+                    :cantrip="spell.cantrip"
                     :level="spell.level"
                     :traditions="spell.traditions"
                     :source="spell.source"
