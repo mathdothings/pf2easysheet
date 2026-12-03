@@ -8,7 +8,7 @@ const character = { name: 'Wigglif', class: 'Druida', canPrepareSpells: true };
 const spells = [
     {
         name: 'Arco Elétrico',
-        action: Actions.ThreeActions,
+        action: Actions.TwoActions,
         level: '0',
         traditions: ['Arcana', 'Primal'],
         tags: ['Truque', 'Concentração', 'Eletricidade', 'Manuseio'],
@@ -136,7 +136,7 @@ function applyFilter(filter) {
         </header>
         <main class="flex flex-col flex-1 gap-2 my-2">
             <template v-if="selectedSection === 'spells'">
-                <div class="flex items-center justify-between mx-3">
+                <div class="flex items-center gap-2 mx-3">
                     <p
                         class="text-white text-xs bg-black px-3 py-1 rounded-2xl w-fit">
                         Magias
@@ -146,33 +146,35 @@ function applyFilter(filter) {
                         {{ filteredSpells.length }}
                     </p>
                 </div>
-                <Spell
-                    v-for="spell in filteredSpells"
-                    :key="spell.name"
-                    :name="spell.name"
-                    :action="spell.action"
-                    :cantrip="spell.cantrip"
-                    :level="spell.level"
-                    :traditions="spell.traditions"
-                    :source="spell.source"
-                    :description="spell.description"
-                    :tags="spell.tags"
-                    :range="spell.range"
-                    :target="spell.target"
-                    :area="spell.area"
-                    :heightenedContent="spell.heightenedContent"
-                    :heightenedGrowth="spell.heightenedGrowth"
-                    :defense="spell.defense"
-                    :fail="spell.fail"
-                    :critical-fail="spell.criticalFail"
-                    :success="spell.success"
-                    :critical-success="spell.criticalSuccess"
-                    :reference="spell.reference" />
-                <p
-                    v-if="filteredSpells.length === 0"
-                    class="mx-2 text-sm text-neutral-500 italic">
-                    Nenhuma magia encontrada.
-                </p>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-2 mx-2">
+                    <Spell
+                        v-for="spell in filteredSpells"
+                        :key="spell.name"
+                        :name="spell.name"
+                        :action="spell.action"
+                        :cantrip="spell.cantrip"
+                        :level="spell.level"
+                        :traditions="spell.traditions"
+                        :source="spell.source"
+                        :description="spell.description"
+                        :tags="spell.tags"
+                        :range="spell.range"
+                        :target="spell.target"
+                        :area="spell.area"
+                        :heightenedContent="spell.heightenedContent"
+                        :heightenedGrowth="spell.heightenedGrowth"
+                        :defense="spell.defense"
+                        :fail="spell.fail"
+                        :critical-fail="spell.criticalFail"
+                        :success="spell.success"
+                        :critical-success="spell.criticalSuccess"
+                        :reference="spell.reference" />
+                    <p
+                        v-if="filteredSpells.length === 0"
+                        class="mx-2 text-sm text-neutral-500 italic">
+                        Nenhuma magia encontrada.
+                    </p>
+                </div>
             </template>
 
             <template

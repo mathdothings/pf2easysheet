@@ -63,7 +63,7 @@ const itHasDegreesOfSuccessOrFailure = computed(() => {
 </script>
 
 <template>
-    <div class="border border-neutral-200 p-3 mx-2 rounded-2xl space-y-2">
+    <div class="border border-neutral-200 p-3 rounded-2xl">
         <div class="flex items-center justify-between mb-2">
             <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center justify-center gap-1">
@@ -73,7 +73,7 @@ const itHasDegreesOfSuccessOrFailure = computed(() => {
                 <Tag v-if="level === '0'" :content="'Truque'" />
                 <Tag v-else prefix="Magia " :content="level" />
             </div>
-            <ClassTag :source="source" color="bg-green-100" />
+            <ClassTag :source="source" />
         </div>
         <div class="flex flex-wrap gap-1">
             <Tag v-for="tradition in traditions" :content="tradition" />
