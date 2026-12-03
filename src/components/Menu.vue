@@ -3,6 +3,7 @@ import { Icon } from '@iconify/vue';
 import Searchbar from './Searchbar.vue';
 
 defineProps({
+    character: Object,
     filterType: {
         type: String,
         default: 'name'
@@ -40,10 +41,10 @@ defineEmits(['apply-filter', 'update:section', 'toggle-sort']);
                     <Icon
                         icon="lucide-extended:circle-user-filled"
                         class="size-7" />
-                    <p class="text-sm font-bold">Wigglif</p>
+                    <p class="text-sm font-bold">{{ character.name }}</p>
                 </div>
-                <p class="text-sm bg-white px-4 py-1 text-black rounded-2xl">
-                    Druida
+                <p class="text-xs bg-white px-4 py-1 text-black rounded-2xl">
+                    {{ character.class }}
                 </p>
             </div>
             <div class="flex items-center justify-between">
@@ -58,7 +59,7 @@ defineEmits(['apply-filter', 'update:section', 'toggle-sort']);
                         "
                         :aria-pressed="section === 'spells'"
                         @click="$emit('update:section', 'spells')">
-                        <Icon icon="game-icons:wizard-staff" class="size-5" />
+                        <Icon icon="game-icons:fairy-wand" class="size-5" />
                     </button>
                     <button
                         type="button"

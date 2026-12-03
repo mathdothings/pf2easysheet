@@ -2,11 +2,13 @@
 import { computed, ref } from 'vue';
 import Menu from '@/components/Menu.vue';
 import Spell from '@/components/Spell.vue';
+import { Actions } from '@/enums/Actions';
 
+const character = { name: 'Wigglif', class: 'Druida', canPrepareSpells: true };
 const spells = [
     {
         name: 'Arco Elétrico',
-        action: '2',
+        action: Actions.ThreeActions,
         level: '0',
         traditions: ['Arcana', 'Primal'],
         tags: ['Truque', 'Concentração', 'Eletricidade', 'Manuseio'],
@@ -22,7 +24,7 @@ const spells = [
     },
     {
         name: 'Aperto Ácido',
-        action: '2',
+        action: Actions.TwoActions,
         level: '2',
         traditions: ['Arcana', 'Primal'],
         tags: ['Ácido', 'Concentração', 'Manuseio'],
@@ -37,15 +39,15 @@ const spells = [
             'O dano inicial aumenta em 2d8 e o dano persistente de ácido aumenta em 1d6.',
         criticalSuccess: 'A criatura não é afetada.',
         success:
-            'A criatura sofre metade do dano, nenhum dano persistente, e a garra a move até 1,5 metro em uma direção da sua escola.',
+            'A criatura sofre metade do dano, nenhum dano persistente, e a garra a move até 1,5 metro em uma direção da sua escolha.',
         fail: 'A criatura sofre o dano inteiro e o dano persistente, e a garra move-se até 3 metros em uma direção da sua escolha.',
         criticalFail:
-            'A criatura sofre o dobro do dano e o dano persistente total, e a garra a move até 6 metros em uma direção a sua escolha.',
+            'A criatura sofre o dobro do dano e o dano persistente total, e a garra a move até 6 metros em uma direção da sua escolha.',
         reference: 'Livro do Jogador p. 315'
     },
     {
         name: 'Bola de Fogo',
-        action: '2',
+        action: Actions.TwoActions,
         level: '3',
         traditions: ['Arcana', 'Primal'],
         tags: ['Concentração', 'Fogo', 'Manuseio'],
@@ -60,7 +62,6 @@ const spells = [
         reference: 'Livro do Jogador p. 319'
     }
 ];
-
 const traits = [];
 const animalCompanions = [];
 
@@ -122,6 +123,7 @@ function applyFilter(filter) {
     <div class="flex flex-col min-h-dvh text-neutral-800">
         <header class="sticky top-0 z-10">
             <Menu
+                :character="character"
                 :filter-type="activeFilter.type"
                 :filter-value="activeFilter.value"
                 :levels="levels"
@@ -134,10 +136,16 @@ function applyFilter(filter) {
         </header>
         <main class="flex flex-col flex-1 gap-2 my-2">
             <template v-if="selectedSection === 'spells'">
-                <p
-                    class="ml-2 text-white text-xs bg-black px-3 py-1 rounded-2xl italic w-fit">
-                    Magias
-                </p>
+                <div class="flex items-center justify-between mx-3">
+                    <p
+                        class="text-white text-xs bg-black px-3 py-1 rounded-2xl w-fit">
+                        Magias
+                    </p>
+                    <p
+                        class="text-white text-xs bg-black px-3 py-1 rounded-2xl w-fit">
+                        {{ filteredSpells.length }}
+                    </p>
+                </div>
                 <Spell
                     v-for="spell in filteredSpells"
                     :key="spell.name"
@@ -171,7 +179,7 @@ function applyFilter(filter) {
                 v-if="selectedSection === 'traits'"
                 class="mx-4 text-sm text-neutral-500">
                 <p
-                    class="ml-2 text-white text-xs bg-black px-3 py-1 rounded-2xl italic w-fit">
+                    class="ml-2 text-white text-xs bg-black px-3 py-1 rounded-2xl w-fit">
                     Talentos
                 </p>
                 <p class="mx-2 text-sm text-neutral-500 italic">
@@ -182,7 +190,7 @@ function applyFilter(filter) {
                 v-if="selectedSection === 'animal-companions'"
                 class="mx-4 text-sm text-neutral-500">
                 <p
-                    class="ml-2 text-white text-xs bg-black px-3 py-1 rounded-2xl italic w-fit">
+                    class="ml-2 text-white text-xs bg-black px-3 py-1 rounded-2xl w-fit">
                     Companheiros Animais & Familiares
                 </p>
                 <p class="mx-2 text-sm text-neutral-500 italic">

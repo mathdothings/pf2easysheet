@@ -67,7 +67,7 @@ const itHasDegreesOfSuccessOrFailure = computed(() => {
         <div class="flex items-center justify-between mb-2">
             <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center justify-center gap-1">
-                    <Action v-if="action" :value="action" />
+                    <Action :value="action" />
                     <h3 class="font-bold">{{ name }}</h3>
                 </div>
                 <Tag v-if="level === '0'" :content="'Truque'" />
