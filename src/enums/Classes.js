@@ -1,4 +1,10 @@
 export const Classes = Object.freeze({
-    Druid: 'druid',
-    Mage: 'mage'
+    Bardo: 'bard',
+    Bruxo: 'warlock',
+    Clérigo: 'cleric',
+    Druida: 'druid',
+    Guerreiro: 'fighter',
+    Ladino: 'rogue',
+    Mago: 'wizard',
+    Patrulheiro: 'ranger'
 });

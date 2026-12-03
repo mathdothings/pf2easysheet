@@ -15,6 +15,6 @@ const { style } = useClassStyle(props.source, props.color);
         class="rounded-2xl text-xs flex items-center justify-center w-fit px-3 py-1 text-center whitespace-nowrap"
         :class="[style.backgroundColor, style.color]">
         <Icon :icon="style.icon" class="size-4 mr-1" />
-        <span>{{ source }}</span>
+        <span>{{ style.name }}</span>
     </div>
 </template>

@@ -6,6 +6,7 @@ import Heightened from './Heightened.vue';
 import ClassTag from './ClassTag.vue';
 import DescriptionSeparator from './DescriptionSeparator.vue';
 import { computed } from 'vue';
+import SpellLevelTag from './SpellLevelTag.vue';
 
 const props = defineProps({
     name: String,
@@ -70,8 +71,7 @@ const itHasDegreesOfSuccessOrFailure = computed(() => {
                     <Action :value="action" />
                     <h3 class="font-bold">{{ name }}</h3>
                 </div>
-                <Tag v-if="level === '0'" :content="'Truque'" />
-                <Tag v-else prefix="Magia " :content="level" />
+                <SpellLevelTag :level="level" />
             </div>
             <ClassTag :source="source" />
         </div>

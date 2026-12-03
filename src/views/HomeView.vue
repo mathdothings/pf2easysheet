@@ -3,16 +3,22 @@ import { computed, ref } from 'vue';
 import Menu from '@/components/Menu.vue';
 import Spell from '@/components/Spell.vue';
 import { Actions } from '@/enums/Actions';
+import { SpellLevel } from '@/enums/SpellLevel';
+import { Classes } from '@/enums/Classes';
 
-const character = { name: 'Wigglif', class: 'Druida', canPrepareSpells: true };
+const character = {
+    name: 'Wigglif',
+    class: Classes.Druida,
+    canPrepareSpells: true
+};
 const spells = [
     {
         name: 'Arco Elétrico',
         action: Actions.TwoActions,
-        level: '0',
+        level: SpellLevel.Cantrip,
         traditions: ['Arcana', 'Primal'],
         tags: ['Truque', 'Concentração', 'Eletricidade', 'Manuseio'],
-        source: 'Druida',
+        source: Classes.Druida,
         defense: 'Reflexos básico',
         range: '9 metros',
         target: '1 ou 2 criaturas',
@@ -25,10 +31,10 @@ const spells = [
     {
         name: 'Aperto Ácido',
         action: Actions.TwoActions,
-        level: '2',
+        level: SpellLevel.SpellLevelTwo,
         traditions: ['Arcana', 'Primal'],
         tags: ['Ácido', 'Concentração', 'Manuseio'],
-        source: 'Druida',
+        source: Classes.Druida,
         defense: 'Reflexos',
         range: '36 metros',
         target: '1 criatura',
@@ -48,10 +54,10 @@ const spells = [
     {
         name: 'Bola de Fogo',
         action: Actions.TwoActions,
-        level: '3',
+        level: SpellLevel.SpellLevelThree,
         traditions: ['Arcana', 'Primal'],
         tags: ['Concentração', 'Fogo', 'Manuseio'],
-        source: 'Druida',
+        source: Classes.Druida,
         defense: 'Reflexos básico',
         range: '150 metros',
         area: 'explosão de 6 metros',
@@ -136,7 +142,7 @@ function applyFilter(filter) {
         </header>
         <main class="flex flex-col flex-1 gap-2 my-2">
             <template v-if="selectedSection === 'spells'">
-                <div class="flex items-center gap-2 mx-3">
+                <div class="flex items-center gap-1 mx-3">
                     <p
                         class="text-white text-xs bg-black px-3 py-1 rounded-2xl w-fit">
                         Magias
