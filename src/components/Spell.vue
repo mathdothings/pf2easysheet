@@ -114,6 +114,7 @@ const itHasDegreesOfSuccessOrFailure = computed(() => {
                 <span class="font-bold">Falha Crítica</span> {{ criticalFail }}
             </p>
         </div>
+        <DescriptionSeparator v-if="heighteneds" />
         <Heightened
             v-if="heighteneds"
             v-for="heightened in heighteneds"

@@ -32,14 +32,14 @@ const draftType = ref('name');
 const draftValue = ref('');
 const draftSortAscending = ref(true);
 
-function openFilterDialog() {
+function open() {
     draftType.value = props.filterType;
     draftValue.value = props.filterValue;
     draftSortAscending.value = props.sortAscending;
     filterDialog.value.showModal();
 }
 
-function applyFilter() {
+function apply() {
     emit('apply-filter', {
         type: draftType.value,
         value: draftValue.value
@@ -48,13 +48,16 @@ function applyFilter() {
     filterDialog.value.close();
 }
 
-function clearFilter() {
+function reset() {
     emit('apply-filter', {
-        type: draftType.value,
+        type: 'name',
         value: ''
     });
-    draftValue.value = '';
-    filterDialog.value.close();
+    emit('update:sort-ascending', true);
+
+    draftType.value = props.filterType;
+    draftValue.value = props.filterValue;
+    draftSortAscending.value = props.sortAscending;
 }
 
 const hasNonEmptyActiveFilter = computed(() => {
@@ -76,7 +79,7 @@ const canApply = computed(() => {
             class="rounded-2xl bg-neutral-800 p-2 transition-colors hover:bg-neutral-700"
             aria-label="Open filters"
             aria-haspopup="dialog"
-            @click="openFilterDialog">
+            @click="open">
             <Icon
                 icon="lucide:sliders-horizontal"
                 class="size-5"
@@ -217,14 +220,14 @@ const canApply = computed(() => {
                     <button
                         type="button"
                         class="rounded-2xl bg-neutral-800 px-4 py-2.5 text-sm transition-colors hover:bg-neutral-700"
-                        @click="clearFilter">
-                        Limpar
+                        @click="reset">
+                        Resetar
                     </button>
                     <button
                         type="button"
                         class="rounded-2xl bg-white px-5 py-2.5 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-200 disabled:cursor-not-allowed disabled:bg-neutral-700 disabled:text-neutral-500 disabled:hover:bg-neutral-700"
                         :disabled="!canApply"
-                        @click="applyFilter">
+                        @click="apply">
                         Aplicar
                     </button>
                 </div>

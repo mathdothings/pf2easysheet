@@ -7,7 +7,6 @@ defineProps({
 });
 </script>
 <template>
-    <DescriptionSeparator />
     <p class="text-xs">
         <span class="text-justify font-bold italic"
             >Elevada (+{{ growth }}) </span
