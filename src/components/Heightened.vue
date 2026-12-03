@@ -2,14 +2,15 @@
 import DescriptionSeparator from './DescriptionSeparator.vue';
 
 defineProps({
-    content: String,
+    text: String,
     growth: Number
 });
 </script>
 <template>
     <DescriptionSeparator />
     <p class="text-xs">
-        <span class="font-bold italic">Elevada (+{{ growth }}) </span
-        >{{ content }}
+        <span class="text-justify font-bold italic"
+            >Elevada (+{{ growth }}) </span
+        >{{ text }}
     </p>
 </template>

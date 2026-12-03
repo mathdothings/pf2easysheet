@@ -7,6 +7,7 @@ import ClassTag from './ClassTag.vue';
 import DescriptionSeparator from './DescriptionSeparator.vue';
 import { computed } from 'vue';
 import SpellLevelTag from './SpellLevelTag.vue';
+import Reference from './Reference.vue';
 
 const props = defineProps({
     name: String,
@@ -31,8 +32,14 @@ const props = defineProps({
         type: String,
         default: null
     },
-    heightenedContent: String,
-    heightenedGrowth: Number,
+    duration: {
+        type: String,
+        default: null
+    },
+    heighteneds: {
+        type: Array,
+        default: null
+    },
     defense: String,
     fail: {
         type: String,
@@ -69,7 +76,7 @@ const itHasDegreesOfSuccessOrFailure = computed(() => {
             <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center justify-center gap-1">
                     <Action :value="action" />
-                    <h3 class="font-bold">{{ name }}</h3>
+                    <h3 class="font-bold text-xs">{{ name.toUpperCase() }}</h3>
                 </div>
                 <SpellLevelTag :level="level" />
             </div>
@@ -88,6 +95,9 @@ const itHasDegreesOfSuccessOrFailure = computed(() => {
             <p v-if="target">
                 <span class="font-bold">Alvo</span> {{ target }}
             </p>
+            <p v-if="duration">
+                <span class="font-bold">Duração</span> {{ duration }}
+            </p>
             <p class="text-xs" v-if="defense">
                 <span class="font-bold">Defesa</span> {{ defense }}
             </p>
@@ -104,9 +114,11 @@ const itHasDegreesOfSuccessOrFailure = computed(() => {
                 <span class="font-bold">Falha Crítica</span> {{ criticalFail }}
             </p>
         </div>
-        <Heightened :content="heightenedContent" :growth="heightenedGrowth" />
-        <div class="mt-3 ml-auto w-fit">
-            <p class="text-xs italic">{{ reference }}</p>
-        </div>
+        <Heightened
+            v-if="heighteneds"
+            v-for="heightened in heighteneds"
+            :text="heightened.text"
+            :growth="heightened.growth" />
+        <Reference :reference="reference" />
     </div>
 </template>

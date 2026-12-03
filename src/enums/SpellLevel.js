@@ -8,5 +8,6 @@ export const SpellLevel = Object.freeze({
     SpellLevelSix: '6',
     SpellLevelSeven: '7',
     SpellLevelEight: '8',
-    SpellLevelNine: '9'
+    SpellLevelNine: '9',
+    SpellLevelTen: '10'
 });

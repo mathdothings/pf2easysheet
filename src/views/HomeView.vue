@@ -24,9 +24,82 @@ const spells = [
         target: '1 ou 2 criaturas',
         description:
             'Um arco de relâmpago salta de um alvo para outro. Cada alvo sofre 2d4 de dano de eletricidade, com direito a um salvamento básico de Reflexos.',
-        heightenedGrowth: 1,
-        heightenedContent: 'O dano aumenta em 1d4.',
+        heighteneds: [{ text: 'O dano aumenta em 1d4.', growth: 1 }],
         reference: 'Livro do Jogador p. 315'
+    },
+    {
+        name: 'Garra Retalhadora',
+        action: Actions.TwoActions,
+        level: SpellLevel.Cantrip,
+        traditions: ['Arcana', 'Primal'],
+        tags: ['Ataque', 'Concentração', 'Manuseio', 'Truque Mágico'],
+        source: Classes.Druid,
+        defense: 'CA',
+        range: 'toque',
+        target: '1 criatura',
+        description:
+            'Você transforma temporariamente seu membro em um apêndice com garras. Faça um teste de ataque com magia corpo a corpo contra a CA do alvo. Se acertar, você causa 2d6 de dano cortante ou 2d6 de dano perfurante, além de 2 de dano persistente de sangramento. Com um sucesso crítico, você causa o dobro do dano, incluindo o de sangramento.',
+        heighteneds: [
+            {
+                text: 'O dano aumenta em 1d6 e o dano persistente de sangramento em 1.',
+                growth: 1
+            }
+        ],
+        reference: 'Livro do Jogador p. 342'
+    },
+    {
+        name: 'Estabilizar',
+        action: Actions.TwoActions,
+        level: SpellLevel.Cantrip,
+        traditions: ['Divina', 'Primal'],
+        tags: ['Concentração', 'Cura', 'Manuseio', 'Truque', 'Vitalidade'],
+        source: Classes.Druid,
+        range: '9 metros',
+        target: '1 criatura morrendo',
+        description:
+            'Energia vital fecha as portas da morte. O alvo perde a condição morrendo (mas permanece inconsciente e com 0 PV).',
+        reference: 'Livro do Jogador p. 334'
+    },
+    {
+        name: 'Luz',
+        action: Actions.TwoActions,
+        level: SpellLevel.Cantrip,
+        traditions: ['Arcana', 'Divina', 'Ocultista', 'Primal'],
+        tags: ['Truque', 'Concentração', 'Luz', 'Manuseio'],
+        source: Classes.Druid,
+        range: '36 metros',
+        duration: 'até as suas próximas preparações diárias',
+        description:
+            'Você cria um orbe de luz que emite luz forte em um raio de 6 metros (e luz fraca pelos próximos 6 metros), na cor que você quiser. Se criar a luz no mesmo espaço de uma criatura voluntária, você pode anexar a luz a ela, fazendo com que o orbe flutue perto dessa cria- tura enquanto esta se mover. Você pode Sustentar esta Magia para mover a luz até 18 metros; você pode anexá-la ou desanexá-la de uma criatura como parte desse movimento. Você pode Dispensar esta magia. Se você Conjurar esta Magia enquanto já tiver quatro magias luz ativas, precisará escolher uma das já existentes para encerrar.',
+        heighteneds: [
+            {
+                text: 'O orbe emite luz forte em um raio de 18 metros (e luz fraca pelos próximos 18 metros).',
+                growth: 4
+            }
+        ],
+        reference: 'Livro do Jogador p. 346'
+    },
+    {
+        name: 'Detectar Magia',
+        action: Actions.TwoActions,
+        level: SpellLevel.Cantrip,
+        traditions: ['Arcana', 'Divina', 'Ocultista', 'Primal'],
+        tags: ['Concentração', 'Detecção', 'Manuseio', 'Truque'],
+        source: Classes.Druid,
+        area: 'emanação de 9 metros',
+        description:
+            'Você emite um pulso que registra a presença de magia. Isso só indi- ca a presença ou ausência de magia. É possível optar por ignorar a magia da qual se tem plena consciência, como as de itens mágicos e magias contínuas suas e dos seus aliados. Você detecta magias de ilusão apenas se o efeito dela for de um ranque menor do que o de detectar magia. No entanto, itens que têm uma aura de ilusão, mas não têm aparência enganosa (como uma poção de invisibilidade) costumam ser detectados normalmente',
+        heighteneds: [
+            {
+                text: 'Você descobre o ranque ou nível do efeito mágico mais poderoso que a magia detectar, ao critério do Mestre.',
+                growth: 3
+            },
+            {
+                text: 'Como no 3º ranque, mas você também identifica a fonte da magia de ranque mais alto. Como ocorre com um sentido impreciso, você não descobre a localização exata, mas pode restringir a fonte a um cubo com 1,5 metro de lado (ou o mais próximo, se for maior que isso).',
+                growth: 4
+            }
+        ],
+        reference: 'Livro do Jogador p. 330'
     },
     {
         name: 'Aperto Ácido',
@@ -40,9 +113,12 @@ const spells = [
         target: '1 criatura',
         description:
             'Uma mão efêmera e com garras aperta o alvo, queimando-o com ácido mágico. O alvo sofre 2d8 de dano de ácido mais 1d6 de dano persistente de ácido, dependendo do salvamento de Reflexos. Quem estiver sofrendo do dano persistente de ácido desta magia sofre uma penalidade de -3 metros de Velocidade.',
-        heightenedGrowth: 2,
-        heightenedContent:
-            'O dano inicial aumenta em 2d8 e o dano persistente de ácido aumenta em 1d6.',
+        heighteneds: [
+            {
+                text: 'O dano inicial aumenta em 2d8 e o dano persistente de ácido aumenta em 1d6.',
+                growth: 2
+            }
+        ],
         criticalSuccess: 'A criatura não é afetada.',
         success:
             'A criatura sofre metade do dano, nenhum dano persistente, e a garra a move até 1,5 metro em uma direção da sua escolha.',
@@ -63,8 +139,12 @@ const spells = [
         area: 'explosão de 6 metros',
         description:
             'Uma feroz explosão de fogo detona em um local designado por você, causando 6d6 de dano de fogo.',
-        heightenedGrowth: 1,
-        heightenedContent: 'O dano aumenta em 2d6.',
+        heighteneds: [
+            {
+                text: 'O dano aumenta em 2d6.',
+                growth: 1
+            }
+        ],
         reference: 'Livro do Jogador p. 319'
     }
 ];
@@ -168,8 +248,8 @@ function applyFilter(filter) {
                         :range="spell.range"
                         :target="spell.target"
                         :area="spell.area"
-                        :heightenedContent="spell.heightenedContent"
-                        :heightenedGrowth="spell.heightenedGrowth"
+                        :duration="spell.duration"
+                        :heighteneds="spell.heighteneds"
                         :defense="spell.defense"
                         :fail="spell.fail"
                         :critical-fail="spell.criticalFail"
@@ -208,6 +288,6 @@ function applyFilter(filter) {
                 </p>
             </template>
         </main>
-        <!-- <footer>Rodapé</footer> -->
+        <!-- <Footer /> -->
     </div>
 </template>

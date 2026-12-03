@@ -10,6 +10,6 @@ defineProps({
 </script>
 <template>
     <DescriptionSeparator />
-    <p class="text-sm italic">{{ description }}</p>
+    <p class="text-sm italic text-justify">{{ description }}</p>
     <DescriptionSeparator />
 </template>
