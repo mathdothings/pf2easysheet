@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { Icon } from '@iconify/vue';
 
 const props = defineProps({
@@ -29,6 +29,7 @@ const emit = defineEmits(['apply-filter', 'toggle-sort']);
 const filterDialog = ref(null);
 const draftType = ref('name');
 const draftValue = ref('');
+const hasAnAppliedFilter = ref(false);
 
 function openFilterDialog() {
     draftType.value = props.filterType;
@@ -41,6 +42,7 @@ function applyFilter() {
         type: draftType.value,
         value: draftValue.value
     });
+    hasAnAppliedFilter.value = true;
     filterDialog.value.close();
 }
 
@@ -49,8 +51,13 @@ function clearFilter() {
         type: draftType.value,
         value: ''
     });
+    hasAnAppliedFilter.value = false;
     filterDialog.value.close();
 }
+
+const hasNonEmptyActiveFilter = computed(() => {
+    return hasAnAppliedFilter.value && draftValue.value.length > 0;
+});
 </script>
 
 <template>
@@ -61,7 +68,10 @@ function clearFilter() {
             aria-label="Open filters"
             aria-haspopup="dialog"
             @click="openFilterDialog">
-            <Icon icon="lucide:sliders-horizontal" class="size-5" />
+            <Icon
+                icon="lucide:sliders-horizontal"
+                class="size-5"
+                :class="{ 'text-sky-400': hasNonEmptyActiveFilter }" />
         </button>
         <button
             type="button"
@@ -80,7 +90,7 @@ function clearFilter() {
             ref="filterDialog"
             @click.self="filterDialog.close()"
             class="m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl bg-neutral-900 p-5 text-white shadow-xl backdrop:bg-black/60">
-            <form class="flex flex-col gap-4" @submit.prevent="applyFilter">
+            <div class="flex flex-col gap-4">
                 <div class="flex items-center gap-2">
                     <Icon icon="lucide:sliders-horizontal" class="size-7" />
                     <h2 class="text-lg font-semibold">Filtros</h2>
@@ -143,12 +153,12 @@ function clearFilter() {
                         Limpar
                     </button>
                     <button
-                        type="submit"
+                        @click.self="applyFilter"
                         class="rounded-2xl bg-white px-3 py-2 text-sm text-neutral-900">
                         Aplicar
                     </button>
                 </div>
-            </form>
+            </div>
         </dialog>
     </div>
 </template>

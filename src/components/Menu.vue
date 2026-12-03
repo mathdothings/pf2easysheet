@@ -58,7 +58,7 @@ defineEmits(['apply-filter', 'update:section', 'toggle-sort']);
                         "
                         :aria-pressed="section === 'spells'"
                         @click="$emit('update:section', 'spells')">
-                        <Icon icon="game-icons:bookmarklet" class="size-5" />
+                        <Icon icon="game-icons:wizard-staff" class="size-5" />
                     </button>
                     <button
                         type="button"

@@ -61,6 +61,9 @@ const spells = [
     }
 ];
 
+const traits = [];
+const animalCompanions = [];
+
 const activeFilter = ref({ type: 'name', value: '' });
 const sortAscending = ref(true);
 const selectedSection = ref('spells');
@@ -165,7 +168,7 @@ function applyFilter(filter) {
             </template>
 
             <template
-                v-else-if="selectedSection === 'traits'"
+                v-if="selectedSection === 'traits'"
                 class="mx-4 text-sm text-neutral-500">
                 <p
                     class="ml-2 text-white text-xs bg-black px-3 py-1 rounded-2xl italic w-fit">
@@ -176,7 +179,7 @@ function applyFilter(filter) {
                 </p>
             </template>
             <template
-                v-else-if="selectedSection === 'animal-companions'"
+                v-if="selectedSection === 'animal-companions'"
                 class="mx-4 text-sm text-neutral-500">
                 <p
                     class="ml-2 text-white text-xs bg-black px-3 py-1 rounded-2xl italic w-fit">
