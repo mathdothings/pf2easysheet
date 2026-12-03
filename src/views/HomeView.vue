@@ -107,21 +107,20 @@ const filteredSpells = computed(() => {
             );
         })
         .sort((a, b) => {
+            const sortDirection = sortAscending.value ? 1 : -1;
+
             if (!filterValue) {
-                const levelOrder = compareSpellLevels(a.level, b.level);
+                const levelOrder =
+                    compareSpellLevels(a.level, b.level) * sortDirection;
                 if (levelOrder !== 0) return levelOrder;
-                return a.name.localeCompare(b.name);
             }
 
-            return (
-                a.name.localeCompare(b.name) * (sortAscending.value ? 1 : -1)
-            );
+            return a.name.localeCompare(b.name) * sortDirection;
         });
 });
 
 function applyFilter(filter) {
     activeFilter.value = filter;
-    if (!filter.value.trim()) sortAscending.value = true;
 }
 </script>
 
@@ -138,7 +137,7 @@ function applyFilter(filter) {
                 :section="selectedSection"
                 @apply-filter="applyFilter"
                 @update:section="selectedSection = $event"
-                @toggle-sort="sortAscending = !sortAscending" />
+                @update:sort-ascending="sortAscending = $event" />
         </header>
         <main class="flex flex-col flex-1 gap-2 my-2">
             <template v-if="selectedSection === 'spells'">

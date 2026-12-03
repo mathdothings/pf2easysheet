@@ -30,7 +30,11 @@ defineProps({
     }
 });
 
-defineEmits(['apply-filter', 'update:section', 'toggle-sort']);
+defineEmits([
+    'apply-filter',
+    'update:section',
+    'update:sort-ascending'
+]);
 </script>
 
 <template>
@@ -93,7 +97,9 @@ defineEmits(['apply-filter', 'update:section', 'toggle-sort']);
                     :tags="tags"
                     :sort-ascending="sortAscending"
                     @apply-filter="$emit('apply-filter', $event)"
-                    @toggle-sort="$emit('toggle-sort')" />
+                    @update:sort-ascending="
+                        $emit('update:sort-ascending', $event)
+                    " />
             </div>
         </div>
     </nav>
