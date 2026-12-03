@@ -76,7 +76,9 @@ const sortAscending = ref(true);
 const selectedSection = ref('spells');
 
 function compareSpellLevels(a, b) {
-    return Number(a) - Number(b);
+    const levelA = a === SpellLevel.Cantrip ? 0 : Number(a);
+    const levelB = b === SpellLevel.Cantrip ? 0 : Number(b);
+    return levelA - levelB;
 }
 
 const levels = computed(() =>
