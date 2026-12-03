@@ -72,6 +72,18 @@ defineEmits(['apply-filter', 'update:section', 'toggle-sort']);
                         @click="$emit('update:section', 'traits')">
                         <Icon icon="game-icons:biceps" class="size-5" />
                     </button>
+                    <button
+                        type="button"
+                        class="rounded-2xl p-3 text-xs"
+                        :class="
+                            section === 'animal-companions'
+                                ? 'bg-neutral-700'
+                                : 'bg-neutral-900'
+                        "
+                        :aria-pressed="section === 'animal-companions'"
+                        @click="$emit('update:section', 'animal-companions')">
+                        <Icon icon="game-icons:cat" class="size-5" />
+                    </button>
                 </div>
                 <Searchbar
                     :filter-type="filterType"

@@ -159,17 +159,31 @@ function applyFilter(filter) {
                     :reference="spell.reference" />
                 <p
                     v-if="filteredSpells.length === 0"
-                    class="mx-4 text-sm text-neutral-500">
+                    class="mx-2 text-sm text-neutral-500">
                     Nenhuma magia encontrada.
                 </p>
             </template>
 
-            <template v-else class="mx-4 text-sm text-neutral-500">
+            <template
+                v-else-if="selectedSection === 'traits'"
+                class="mx-4 text-sm text-neutral-500">
                 <p
                     class="ml-2 text-white text-xs bg-black px-3 py-1 rounded-2xl italic w-fit">
                     Talentos
                 </p>
-                <p class="ml-2">Talentos estarão disponíveis em breve.</p>
+                <p class="mx-2">Talentos estarão disponíveis em breve.</p>
+            </template>
+            <template
+                v-else-if="selectedSection === 'animal-companions'"
+                class="mx-4 text-sm text-neutral-500">
+                <p
+                    class="ml-2 text-white text-xs bg-black px-3 py-1 rounded-2xl italic w-fit">
+                    Companheiros Animais & Familiares
+                </p>
+                <p class="mx-2">
+                    Companheiros Animais e Familiares estarão disponíveis em
+                    breve.
+                </p>
             </template>
         </main>
         <!-- <footer>Rodapé</footer> -->
