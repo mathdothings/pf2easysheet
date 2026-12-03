@@ -7,8 +7,9 @@ import { SpellLevel } from '@/enums/SpellLevel';
 import { Classes } from '@/enums/Classes';
 
 const character = {
-    name: 'Wigglif',
+    name: 'Wigglif Pata Seca',
     class: Classes.Druid,
+    image: '/src/assets/wigglif-image.jpeg',
     canPrepareSpells: true
 };
 const spells = [

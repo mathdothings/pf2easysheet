@@ -1,6 +1,7 @@
 <script setup>
 import { Icon } from '@iconify/vue';
 import Searchbar from './Searchbar.vue';
+import ClassTag from './ClassTag.vue';
 
 defineProps({
     character: Object,
@@ -30,11 +31,7 @@ defineProps({
     }
 });
 
-defineEmits([
-    'apply-filter',
-    'update:section',
-    'update:sort-ascending'
-]);
+defineEmits(['apply-filter', 'update:section', 'update:sort-ascending']);
 </script>
 
 <template>
@@ -42,14 +39,10 @@ defineEmits([
         <div class="mx-2 flex flex-col gap-3">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                    <Icon
-                        icon="lucide-extended:circle-user-filled"
-                        class="size-7" />
+                    <img :src="character.image" class="rounded-full size-12" />
                     <p class="text-sm font-bold">{{ character.name }}</p>
                 </div>
-                <p class="text-xs bg-white px-4 py-1 text-black rounded-2xl">
-                    {{ character.class }}
-                </p>
+                <ClassTag :source="character.class" />
             </div>
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2">
