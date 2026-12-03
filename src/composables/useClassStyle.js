@@ -5,22 +5,22 @@ const STYLES = Object.freeze({
     [Classes.Bard]: {
         backgroundColor: 'bg-green-100',
         color: 'text-green-800',
-        icon: 'game-icons:cherry'
+        icon: 'game-icons:banjo'
     },
     [Classes.Warlock]: {
         backgroundColor: 'bg-purple-100',
         color: 'text-purple-800',
-        icon: 'game-icons:rough-wound'
+        icon: 'game-icons:burning-skull'
     },
     [Classes.Cleric]: {
         backgroundColor: 'bg-yellow-100',
         color: 'text-yellow-800',
-        icon: 'game-icons:prayer'
+        icon: 'game-icons:templar-shield'
     },
     [Classes.Druid]: {
         backgroundColor: 'bg-green-100',
         color: 'text-green-800',
-        icon: 'game-icons:cherry'
+        icon: 'game-icons:tree-branch'
     },
     [Classes.Fighter]: {
         backgroundColor: 'bg-red-100',
@@ -40,7 +40,7 @@ const STYLES = Object.freeze({
     [Classes.Ranger]: {
         backgroundColor: 'bg-emerald-100',
         color: 'text-emerald-800',
-        icon: 'game-icons:bow-arrow'
+        icon: 'game-icons:pocket-bow'
     }
 });
 

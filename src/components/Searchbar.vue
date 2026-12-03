@@ -114,8 +114,8 @@ const hasNonEmptyActiveFilter = computed(() => {
                     <input
                         v-model="draftValue"
                         type="search"
-                        placeholder="Nome da magia"
-                        class="rounded-2xl bg-neutral-800 px-3 py-2 placeholder:text-neutral-400" />
+                        placeholder="Bola de Fogo"
+                        class="rounded-2xl bg-neutral-800 px-3 py-2 placeholder:text-neutral-400 placeholder:italic" />
                 </label>
                 <label
                     v-else-if="draftType === 'level'"
