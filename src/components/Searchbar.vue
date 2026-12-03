@@ -30,10 +30,12 @@ const emit = defineEmits(['apply-filter', 'update:sort-ascending']);
 const filterDialog = ref(null);
 const draftType = ref('name');
 const draftValue = ref('');
+const draftSortAscending = ref(true);
 
 function openFilterDialog() {
     draftType.value = props.filterType;
     draftValue.value = props.filterValue;
+    draftSortAscending.value = props.sortAscending;
     filterDialog.value.showModal();
 }
 
@@ -42,6 +44,7 @@ function applyFilter() {
         type: draftType.value,
         value: draftValue.value
     });
+    emit('update:sort-ascending', draftSortAscending.value);
     filterDialog.value.close();
 }
 
@@ -56,6 +59,13 @@ function clearFilter() {
 
 const hasNonEmptyActiveFilter = computed(() => {
     return props.filterValue.trim().length > 0;
+});
+
+const canApply = computed(() => {
+    return (
+        draftValue.value.trim().length > 0 ||
+        draftSortAscending.value !== props.sortAscending
+    );
 });
 </script>
 
@@ -104,12 +114,12 @@ const hasNonEmptyActiveFilter = computed(() => {
                             type="button"
                             class="flex items-center justify-center gap-2 rounded-2xl px-3 py-2 text-sm transition-colors"
                             :class="
-                                sortAscending
+                                draftSortAscending
                                     ? 'bg-white text-neutral-900'
                                     : 'text-neutral-300 hover:bg-neutral-700'
                             "
-                            :aria-pressed="sortAscending"
-                            @click="emit('update:sort-ascending', true)">
+                            :aria-pressed="draftSortAscending"
+                            @click="draftSortAscending = true">
                             <Icon icon="lucide:sort-asc" class="size-4" />
                             Ascendente
                         </button>
@@ -117,12 +127,12 @@ const hasNonEmptyActiveFilter = computed(() => {
                             type="button"
                             class="flex items-center justify-center gap-2 rounded-2xl px-3 py-2 text-sm transition-colors"
                             :class="
-                                !sortAscending
+                                !draftSortAscending
                                     ? 'bg-white text-neutral-900'
                                     : 'text-neutral-300 hover:bg-neutral-700'
                             "
-                            :aria-pressed="!sortAscending"
-                            @click="emit('update:sort-ascending', false)">
+                            :aria-pressed="!draftSortAscending"
+                            @click="draftSortAscending = false">
                             <Icon
                                 icon="lucide:sort-asc"
                                 class="size-4 rotate-180" />
@@ -212,7 +222,8 @@ const hasNonEmptyActiveFilter = computed(() => {
                     </button>
                     <button
                         type="button"
-                        class="rounded-2xl bg-white px-5 py-2.5 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-200"
+                        class="rounded-2xl bg-white px-5 py-2.5 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-200 disabled:cursor-not-allowed disabled:bg-neutral-700 disabled:text-neutral-500 disabled:hover:bg-neutral-700"
+                        :disabled="!canApply"
                         @click="applyFilter">
                         Aplicar
                     </button>
