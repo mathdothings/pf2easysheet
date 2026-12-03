@@ -8,7 +8,7 @@ import { Classes } from '@/enums/Classes';
 
 const character = {
     name: 'Wigglif',
-    class: Classes.Druida,
+    class: Classes.Druid,
     canPrepareSpells: true
 };
 const spells = [
@@ -18,7 +18,7 @@ const spells = [
         level: SpellLevel.Cantrip,
         traditions: ['Arcana', 'Primal'],
         tags: ['Truque', 'Concentração', 'Eletricidade', 'Manuseio'],
-        source: Classes.Druida,
+        source: Classes.Druid,
         defense: 'Reflexos básico',
         range: '9 metros',
         target: '1 ou 2 criaturas',
@@ -34,7 +34,7 @@ const spells = [
         level: SpellLevel.SpellLevelTwo,
         traditions: ['Arcana', 'Primal'],
         tags: ['Ácido', 'Concentração', 'Manuseio'],
-        source: Classes.Druida,
+        source: Classes.Druid,
         defense: 'Reflexos',
         range: '36 metros',
         target: '1 criatura',
@@ -57,7 +57,7 @@ const spells = [
         level: SpellLevel.SpellLevelThree,
         traditions: ['Arcana', 'Primal'],
         tags: ['Concentração', 'Fogo', 'Manuseio'],
-        source: Classes.Druida,
+        source: Classes.Druid,
         defense: 'Reflexos básico',
         range: '150 metros',
         area: 'explosão de 6 metros',
