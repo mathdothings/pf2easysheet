@@ -15,7 +15,7 @@ const character = {
 const spells = [
     {
         name: 'Arco Elétrico',
-        action: Actions.TwoActions,
+        actions: [Actions.TwoActions],
         level: SpellLevel.Cantrip,
         traditions: ['Arcana', 'Primal'],
         tags: ['Truque', 'Concentração', 'Eletricidade', 'Manuseio'],
@@ -30,7 +30,7 @@ const spells = [
     },
     {
         name: 'Garra Retalhadora',
-        action: Actions.TwoActions,
+        actions: [Actions.TwoActions],
         level: SpellLevel.Cantrip,
         traditions: ['Arcana', 'Primal'],
         tags: ['Ataque', 'Concentração', 'Manuseio', 'Truque Mágico'],
@@ -50,7 +50,7 @@ const spells = [
     },
     {
         name: 'Estabilizar',
-        action: Actions.TwoActions,
+        actions: [Actions.TwoActions],
         level: SpellLevel.Cantrip,
         traditions: ['Divina', 'Primal'],
         tags: ['Concentração', 'Cura', 'Manuseio', 'Truque', 'Vitalidade'],
@@ -63,7 +63,7 @@ const spells = [
     },
     {
         name: 'Luz',
-        action: Actions.TwoActions,
+        actions: [Actions.TwoActions],
         level: SpellLevel.Cantrip,
         traditions: ['Arcana', 'Divina', 'Ocultista', 'Primal'],
         tags: ['Truque', 'Concentração', 'Luz', 'Manuseio'],
@@ -82,14 +82,14 @@ const spells = [
     },
     {
         name: 'Detectar Magia',
-        action: Actions.TwoActions,
+        actions: [Actions.TwoActions],
         level: SpellLevel.Cantrip,
         traditions: ['Arcana', 'Divina', 'Ocultista', 'Primal'],
         tags: ['Concentração', 'Detecção', 'Manuseio', 'Truque'],
         source: Classes.Druid,
         area: 'emanação de 9 metros',
         description:
-            'Você emite um pulso que registra a presença de magia. Isso só indi- ca a presença ou ausência de magia. É possível optar por ignorar a magia da qual se tem plena consciência, como as de itens mágicos e magias contínuas suas e dos seus aliados. Você detecta magias de ilusão apenas se o efeito dela for de um ranque menor do que o de detectar magia. No entanto, itens que têm uma aura de ilusão, mas não têm aparência enganosa (como uma poção de invisibilidade) costumam ser detectados normalmente',
+            'Você emite um pulso que registra a presença de magia. Isso só indi- ca a presença ou ausência de magia. É possível optar por ignorar a magia da qual se tem plena consciência, como as de itens mágicos e magias contínuas suas e dos seus aliados. Você detecta magias de ilusão apenas se o efeito dela for de um ranque menor do que o de detectar magia. No entanto, itens que têm uma aura de ilusão, mas não têm aparência enganosa (como uma poção de invisibilidade) costumam ser detectados normalmente.',
         heighteneds: [
             {
                 text: 'Você descobre o ranque ou nível do efeito mágico mais poderoso que a magia detectar, ao critério do Mestre.',
@@ -103,50 +103,42 @@ const spells = [
         reference: 'Livro do Jogador p. 330'
     },
     {
-        name: 'Aperto Ácido',
-        action: Actions.TwoActions,
-        level: SpellLevel.SpellLevelTwo,
-        traditions: ['Arcana', 'Primal'],
-        tags: ['Ácido', 'Concentração', 'Manuseio'],
+        name: 'Curar',
+        actions: [Actions.OneAction, Actions.TwoActions, Actions.ThreeActions],
+        level: SpellLevel.Cantrip,
+        traditions: ['Divina', 'Primal'],
+        tags: ['Cura', 'Manuseio', 'Vitalidade'],
         source: Classes.Druid,
-        defense: 'Reflexos',
-        range: '36 metros',
-        target: '1 criatura',
-        description:
-            'Uma mão efêmera e com garras aperta o alvo, queimando-o com ácido mágico. O alvo sofre 2d8 de dano de ácido mais 1d6 de dano persistente de ácido, dependendo do salvamento de Reflexos. Quem estiver sofrendo do dano persistente de ácido desta magia sofre uma penalidade de -3 metros de Velocidade.',
+        description: {
+            base: 'Você canaliza a energia vital para curar os vivos ou ferir os mortos-vivos. Se o alvo for uma criatura viva voluntária, você recupera 1d8 PVs dela. Se o alvo for um morto-vivo, você causa 1d8 de dano vital, com direito a um teste básico de Fortitude. A quantidade de ações que você gastar ao Conjurar esta Magia determina alvos, distância, área e outros parâmetros.',
+            actions: [
+                {
+                    action: Actions.OneAction,
+                    description: 'Esta magia tem distância de toque.'
+                },
+                {
+                    action: Actions.TwoActions,
+                    traits: ['concentração'],
+                    description:
+                        'Esta magia tem 9 metros de distância. Se você estiver curando uma criatura viva, aumente os PVs restaurados em 8.'
+                },
+                {
+                    action: Actions.ThreeActions,
+                    traits: ['concentração'],
+                    description:
+                        'Você dispersa energia vital em uma emanação de 9 metros. Isso tem como alvo todas as criaturas vivas e mortas-vivas que estiverem na área.'
+                }
+            ]
+        },
+        range: 'varia',
+        target: '1 criatura viva voluntária ou 1 criatura morta-viva',
         heighteneds: [
             {
-                text: 'O dano inicial aumenta em 2d8 e o dano persistente de ácido aumenta em 1d6.',
-                growth: 2
-            }
-        ],
-        criticalSuccess: 'A criatura não é afetada.',
-        success:
-            'A criatura sofre metade do dano, nenhum dano persistente, e a garra a move até 1,5 metro em uma direção da sua escolha.',
-        fail: 'A criatura sofre o dano inteiro e o dano persistente, e a garra move-se até 3 metros em uma direção da sua escolha.',
-        criticalFail:
-            'A criatura sofre o dobro do dano e o dano persistente total, e a garra a move até 6 metros em uma direção da sua escolha.',
-        reference: 'Livro do Jogador p. 315'
-    },
-    {
-        name: 'Bola de Fogo',
-        action: Actions.TwoActions,
-        level: SpellLevel.SpellLevelThree,
-        traditions: ['Arcana', 'Primal'],
-        tags: ['Concentração', 'Fogo', 'Manuseio'],
-        source: Classes.Druid,
-        defense: 'Reflexos básico',
-        range: '150 metros',
-        area: 'explosão de 6 metros',
-        description:
-            'Uma feroz explosão de fogo detona em um local designado por você, causando 6d6 de dano de fogo.',
-        heighteneds: [
-            {
-                text: 'O dano aumenta em 2d6.',
+                text: 'A quantidade de cura ou dano aumenta em 1d8, e a cura extra para a versão de 2 ações aumenta em 8.',
                 growth: 1
             }
         ],
-        reference: 'Livro do Jogador p. 319'
+        reference: 'Livro do Jogador p. 330'
     }
 ];
 const traits = [];
@@ -239,7 +231,7 @@ function applyFilter(filter) {
                         v-for="spell in filteredSpells"
                         :key="spell.name"
                         :name="spell.name"
-                        :action="spell.action"
+                        :actions="spell.actions"
                         :cantrip="spell.cantrip"
                         :level="spell.level"
                         :traditions="spell.traditions"

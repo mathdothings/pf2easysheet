@@ -1,5 +1,4 @@
 <script setup>
-import Action from './Action.vue';
 import Tag from './Tag.vue';
 import Description from './Description.vue';
 import Heightened from './Heightened.vue';
@@ -8,12 +7,13 @@ import DescriptionSeparator from './DescriptionSeparator.vue';
 import { computed } from 'vue';
 import SpellLevelTag from './SpellLevelTag.vue';
 import Reference from './Reference.vue';
+import SpellActions from './SpellActions.vue';
 
 const props = defineProps({
     name: String,
-    action: {
-        type: String,
-        default: null
+    actions: {
+        type: Array,
+        default: () => []
     },
     traditions: Array,
     source: String,
@@ -75,19 +75,22 @@ const itHasDegreesOfSuccessOrFailure = computed(() => {
         <div class="flex items-center justify-between mb-2">
             <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center justify-center gap-1">
-                    <Action :value="action" />
-                    <h3 class="font-bold text-xs">{{ name.toUpperCase() }}</h3>
+                    <SpellActions :actions="actions" />
+                    <h3 class="font-bold text-xs uppercase">{{ name }}</h3>
                 </div>
                 <SpellLevelTag :level="level" />
             </div>
             <ClassTag :source="source" />
         </div>
-        <div class="flex flex-wrap gap-1">
-            <Tag v-for="tradition in traditions" :content="tradition" />
+        <p class="font-bold text-xs flex gap-2 italic">
+            <span v-for="tradition in traditions">{{ tradition }}</span>
+        </p>
+        <div class="flex flex-wrap gap-1 py-2">
             <Tag v-for="tag in tags" :content="tag" />
         </div>
         <Description :description="description" />
         <div class="flex flex-col items-start gap-1 text-xs">
+            <DescriptionSeparator />
             <p v-if="range">
                 <span class="font-bold">Alcance</span> {{ range }}
             </p>

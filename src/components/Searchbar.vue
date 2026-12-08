@@ -28,14 +28,24 @@ const props = defineProps({
 
 const emit = defineEmits(['apply-filter', 'update:sort-ascending']);
 const filterDialog = ref(null);
+
 const draftType = ref('name');
 const draftValue = ref('');
 const draftSortAscending = ref(true);
+
+const initialDraftType = ref(null);
+const initialDraftValue = ref(null);
+const initialDraftSortAscending = ref(null);
 
 function open() {
     draftType.value = props.filterType;
     draftValue.value = props.filterValue;
     draftSortAscending.value = props.sortAscending;
+
+    initialDraftType.value = props.filterType;
+    initialDraftValue.value = props.filterValue;
+    initialDraftSortAscending.value = props.sortAscending;
+
     filterDialog.value.showModal();
 }
 
@@ -55,9 +65,9 @@ function reset() {
     });
     emit('update:sort-ascending', true);
 
-    draftType.value = props.filterType;
-    draftValue.value = props.filterValue;
-    draftSortAscending.value = props.sortAscending;
+    draftType.value = 'name';
+    draftValue.value = '';
+    draftSortAscending.value = true;
 }
 
 const hasNonEmptyActiveFilter = computed(() => {
@@ -65,10 +75,12 @@ const hasNonEmptyActiveFilter = computed(() => {
 });
 
 const canApply = computed(() => {
-    return (
-        draftValue.value.trim().length > 0 ||
-        draftSortAscending.value !== props.sortAscending
-    );
+    const diffType = draftType.value !== initialDraftType.value;
+    const diffVal = draftValue.value !== initialDraftValue.value;
+    const diffSort =
+        draftSortAscending.value !== initialDraftSortAscending.value;
+
+    return diffType || diffVal || diffSort;
 });
 </script>
 
@@ -89,7 +101,7 @@ const canApply = computed(() => {
         <dialog
             ref="filterDialog"
             @click.self="filterDialog.close()"
-            class="m-auto w-[calc(100%-2rem)] max-w-md rounded-3xl bg-neutral-900 p-5 text-white shadow-xl backdrop:bg-black/60">
+            class="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl bg-neutral-900 p-5 text-white shadow-xl backdrop:bg-black/60">
             <div class="flex flex-col gap-5">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2">
