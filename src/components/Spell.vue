@@ -96,8 +96,8 @@ const sortedTagsList = computed(() => {
                     <SpellActions :actions="actions" />
                     <h3 class="font-bold text-xs uppercase">{{ name }}</h3>
                 </div>
-                <SpellLevelTag :level="level" />
             </div>
+            <SpellLevelTag :level="level" />
         </div>
         <p class="font-bold text-xs flex gap-1">
             <span

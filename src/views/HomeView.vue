@@ -421,6 +421,90 @@ const spells = [
             }
         ],
         reference: 'Livro do Jogador p. 330'
+    },
+    {
+        name: 'Detectar Veneno',
+        actions: [Actions.TwoActions],
+        level: SpellLevel.SpellLevelOne,
+        traditions: ['Divina', 'Primal'],
+        tags: ['Incomum', 'Manuseio', 'Vitalidade'],
+        source: Classes.Druid,
+        description: {
+            base: 'Você detecta se uma criatura é peçonhenta ou venenosa ou se um objeto é venenoso ou foi envenenado. Não é possível verificar se o alvo é venenoso de várias maneiras, nem descobre o tipo ou tipos de veneno. Algumas substâncias, como o chumbo e o álcool, são venenosas e, portanto, mascaram outros venenos.'
+        },
+        range: '9 metros',
+        target: '1 objeto ou criatura',
+        heighteneds: [
+            {
+                text: 'Você descobre a quantidade e os tipos de veneno.',
+                growth: 2
+            }
+        ],
+        reference: 'Livro do Jogador p. 330'
+    },
+    {
+        name: 'Emendar',
+        actions: [Actions.NoAction],
+        level: SpellLevel.SpellLevelOne,
+        traditions: ['Divina', 'Primal'],
+        tags: ['Concentração', 'Manuseio'],
+        source: Classes.Druid,
+        description: {
+            base: 'Você repara o item alvo. Você restaura 5 PVs do item por ranque de magia, potencialmente removendo a condição quebrado se isso ultrapassar o Limiar de Quebra dele. Não é possível substituir partes perdidas ou reparar objetos destruídos por completo.'
+        },
+        range: 'toque',
+        target: 'objeto mundano de Volume leve ou menor',
+        heighteneds: [
+            {
+                text: 'Você pode visar um objeto mundano de Volume 1 ou menos.',
+                growth: 2
+            },
+            {
+                text: 'Você pode visar um objeto não mágico de Volume 2 ou menos ou um objeto mágico de Volume 1 ou menos.',
+                growth: 3
+            }
+        ],
+        reference: 'Livro do Jogador p. 332'
+    },
+    {
+        name: 'Empurrão Hidráulico',
+        actions: [Actions.TwoActions],
+        level: SpellLevel.SpellLevelOne,
+        traditions: ['Arcana', 'Divina', 'Ocultista', 'Primal'],
+        tags: ['Concentração', 'Manuseio'],
+        source: Classes.Druid,
+        description: {
+            base: 'Você convoca uma poderosa rajada de água pressurizada, que atinge o alvo e o empurra para trás. Faça um teste de ataque com magia à distância.'
+        },
+        range: '18 metros',
+        target: '1 criatura ou objeto desapossado',
+        defense: 'CA',
+        criticalSuccess:
+            'O alvo sofre 6d6 de dano contundente e é empurrado 3 metros para trás.',
+        success:
+            'O alvo sofre 3d6 de dano contundente e é empurrado 1,5 metro para trás.',
+        heighteneds: [
+            {
+                text: 'O dano contundente aumenta em 2d6',
+                growth: 1
+            }
+        ],
+        reference: 'Livro do Jogador p. 333'
+    },
+    {
+        name: 'Esconderijo de Companheiro',
+        actions: [Actions.OneAction],
+        level: SpellLevel.SpellLevelOne,
+        traditions: ['Arcana', 'Divina', 'Ocultista', 'Primal'],
+        tags: ['Extradimensional', 'Manuseio'],
+        source: Classes.Druid,
+        description: {
+            base: 'Você abre seu manto ou cria uma abertura com as mãos, colocando o alvo em uma dimensão de bolso grande o suficiente apenas para o conforto básico dele. Nenhuma outra criatura pode entrar nesse espaço extradimensional, e o alvo pode levar objetos apenas se tiverem sido feitos para serem usados por uma criatura do tipo dele. O espaço contém água, ar e comida suficiente para sustentar o alvo enquanto esta magia durar. Você pode Dispensar esta magia. Esta magia também se encerra se você morrer ou entrar em um espaço extradimensional. Quando esta magia se encerrar, o alvo reaparece no espaço desocupado mais próximo (fora de qualquer espaço extradimensional que você possa ter entrado).'
+        },
+        duration: '8 horas',
+        range: 'toque',
+        target: '1 criatura voluntária que seja sua companheira',
+        reference: 'Livro do Jogador p. 334'
     }
 ];
 const traits = [];
