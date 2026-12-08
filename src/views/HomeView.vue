@@ -144,6 +144,122 @@ const spells = [
             }
         ],
         reference: 'Livro do Jogador p. 330'
+    },
+    {
+        name: 'Agredir com Detritos',
+        actions: [Actions.TwoActions],
+        level: SpellLevel.SpellLevelOne,
+        traditions: ['Arcana', 'Primal'],
+        tags: ['Concentração', 'Manuseio', 'Terra'],
+        source: Classes.Druid,
+        description: {
+            base: 'Uma rajada de pedras pesadas voa em sua frente. Esses detritos causam 2d4 de dano contundente em cada criatura que estiver na área. Todas elas precisam fazer um salvamento de Reflexos.'
+        },
+        area: 'Cone de 4,5 metros',
+        defense: 'Reflexos',
+        heighteneds: [
+            {
+                text: 'O dano aumenta em 2d4.',
+                growth: 1
+            }
+        ],
+        criticalSuccess: 'A criatura não é afetada.',
+        success: 'A criatura sofre metade do dano.',
+        fail: 'A criatura sofre o dano inteiro e é empurrada 1,5 metro para longe de você.',
+        criticalFail:
+            'A criatura sofre o dobro do dano e é empurrada 3 metros para longe de você.',
+        reference: 'Livro do Jogador p. 330'
+    },
+    {
+        name: 'Alarme',
+        actions: [Actions.NoAction],
+        level: SpellLevel.SpellLevelOne,
+        traditions: ['Arcana', 'Divina', 'Ocultista', 'Primal'],
+        tags: ['Concentração', 'Manuseio'],
+        source: Classes.Druid,
+        description: {
+            base: 'Você protege uma área para alertá-lo quando criaturas entrarem nela sem a sua permissão. Ao conjurar alarme, escolha uma se- nha. Sempre que uma criatura corpórea Pequena ou maior entra na área da magia sem falar a senha, alarme envia um alerta mental (nesse caso a magia adquire o traço mental) ou um alarme sonoro com o som e volume de um sino de mão (adquirindo o traço auditivo). Ambas as opções acordam você automatica- mente, e o sino permite que todas as criaturas que estiverem na área façam um teste de Percepção CD 15 para acordar. Cria- turas cientes do alarme precisam fazer um teste de Furtividade contra a CD da magia para não o acionarem quando entrarem na área.'
+        },
+        execution: '10 minutos',
+        duration: '8 horas',
+        range: 'toque',
+        area: 'explosão de 6 metros',
+        heighteneds: [
+            {
+                text: 'Você pode especificar um acionamento para quais tipos de criaturas soam a magia alarme, conforme descrito em Determinando acionamentos, na página 303.',
+                growth: 3
+            }
+        ]
+    },
+    {
+        name: 'Arma Rúnica',
+        actions: [Actions.TwoActions],
+        level: SpellLevel.SpellLevelOne,
+        traditions: ['Arcana', 'Divina', 'Ocultista', 'Primal'],
+        tags: ['Concentração', 'Manuseio'],
+        source: Classes.Druid,
+        description: {
+            base: 'A arma brilha com magia enquanto runas temporárias surgem nela. O alvo torna-se uma arma +1 impactante, recebendo +1 de bônus de item nos testes de ataque e aumentando a quantidade de dados de dano para dois.'
+        },
+        duration: '1 minuto',
+        range: 'toque',
+        target: '1 arma desapossada ou empunhada por uma criatura voluntária',
+        heighteneds: [
+            {
+                text: 'A arma é +2 impactante maior.',
+                growth: 6
+            },
+            {
+                text: 'A arma é +3 impactante superior.',
+                growth: 9
+            }
+        ]
+    },
+    {
+        name: 'Armadura Mística',
+        actions: [Actions.TwoActions],
+        level: SpellLevel.SpellLevelOne,
+        traditions: ['Arcana', 'Divina', 'Ocultista', 'Primal'],
+        tags: ['Concentração', 'Manuseio'],
+        source: Classes.Druid,
+        description: {
+            base: 'Você se protege com uma energia mágica cintilante, recebendo +1 de bônus de item na CA e um modificador máximo de Destreza de +5. Enquanto estiver equipado com armadura mística, você usa sua proficiência sem armadura para calcular a CA.'
+        },
+        duration: 'até as suas próximas preparações diárias',
+        heighteneds: [
+            {
+                text: 'Você recebe +1 de bônus de item em testes de salvamento.',
+                growth: 4
+            },
+            {
+                text: 'O bônus de item na CA aumenta para +2 e você recebe +1 de bônus de item em testes de salvamento.',
+                growth: 6
+            },
+            {
+                text: 'O bônus de item na CA aumenta para +2 e você recebe +2 de bônus de item em testes de salvamento.',
+                growth: 8
+            },
+            {
+                text: 'O bônus de item na CA aumenta para +3 e você recebe +3 de bônus de item em testes de salvamento',
+                growth: 10
+            }
+        ]
+    },
+    {
+        name: 'Bolha de Ar',
+        actions: [Actions.ReactionAction],
+        level: SpellLevel.SpellLevelOne,
+        traditions: ['Arcana', 'Divina', 'Primal'],
+        tags: ['Ar', 'Concentração'],
+        source: Classes.Druid,
+        description: {
+            base: 'Uma bolha de ar puro aparece ao redor da cabeça do alvo, permitindo que ele respire normalmente. O efeito se encerra assim que o alvo retornar a um ambiente onde possa respirar normalmente.'
+        },
+        trigger:
+            'Uma criatura que estiver dentro da distância entra em um ambiente em que não consegue respirar.',
+        range: '18 metros',
+        target: 'criatura acionadora',
+        duration: '1 minuto'
     }
 ];
 const traits = [];
@@ -243,6 +359,8 @@ function applyFilter(filter) {
                         :source="spell.source"
                         :description="spell.description"
                         :tags="spell.tags"
+                        :trigger="spell.trigger"
+                        :execution="spell.execution"
                         :range="spell.range"
                         :target="spell.target"
                         :area="spell.area"

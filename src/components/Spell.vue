@@ -20,6 +20,14 @@ const props = defineProps({
     description: String,
     level: String,
     tags: Array,
+    trigger: {
+        type: String,
+        default: null
+    },
+    execution: {
+        type: String,
+        default: null
+    },
     range: {
         type: String,
         default: null
@@ -103,6 +111,12 @@ const sortedTagsList = computed(() => {
         <Description :description="description" />
         <div class="flex flex-col items-start gap-1 text-xs">
             <DescriptionSeparator />
+            <p v-if="trigger">
+                <span class="font-bold">Acionamento</span> {{ trigger }}
+            </p>
+            <p v-if="execution">
+                <span class="font-bold">Execução</span> {{ execution }}
+            </p>
             <p v-if="range">
                 <span class="font-bold">Alcance</span> {{ range }}
             </p>
