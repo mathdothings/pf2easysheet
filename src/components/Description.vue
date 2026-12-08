@@ -16,18 +16,15 @@ const content = computed(() =>
 );
 </script>
 <template>
-    <p class="text-sm text-justify">
-        <p class="italic mb-3">{{ content.base }}</p>
+    <p class="text-sm">
+        <p class="italic text-justify mb-3">{{ content.base }}</p>
         <div
             v-for="(actionDescription, index) in content.actions"
             :key="index">
             <SpellActions :actions="[actionDescription.action]" />
             <span>
-                <template
-                    v-for="trait in actionDescription.traits"
-                    :key="trait">
-                    <strong class="ml-1">({{ trait }})</strong>
-                </template>
+                    <strong v-for="trait in actionDescription.traits"
+                    :key="trait" class="ml-1">({{ trait }})</strong>
                 {{ actionDescription.description }}
             </span>
         </div>

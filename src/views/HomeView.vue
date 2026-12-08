@@ -105,7 +105,7 @@ const spells = [
     {
         name: 'Curar',
         actions: [Actions.OneAction, Actions.TwoActions, Actions.ThreeActions],
-        level: SpellLevel.Cantrip,
+        level: SpellLevel.SpellLevelOne,
         traditions: ['Divina', 'Primal'],
         tags: ['Cura', 'Manuseio', 'Vitalidade'],
         source: Classes.Druid,
