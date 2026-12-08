@@ -59,8 +59,9 @@ const spells = [
         source: Classes.Druid,
         range: '9 metros',
         target: '1 criatura morrendo',
-        description:
-            'Energia vital fecha as portas da morte. O alvo perde a condição morrendo (mas permanece inconsciente e com 0 PV).',
+        description: {
+            base: 'Energia vital fecha as portas da morte. O alvo perde a condição morrendo (mas permanece inconsciente e com 0 PV).'
+        },
         reference: 'Livro do Jogador p. 334'
     },
     {

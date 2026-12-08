@@ -3,22 +3,22 @@ import SpellActions from './SpellActions.vue';
 
 const props = defineProps({
     description: {
-        type: [String, Object],
+        type: Object, // {base: 'string', actions: [{action: Actions.OneAction, description: 'string'}]}
         required: true
     }
 });
 </script>
 <template>
     <p class="text-sm">
-        <p class="italic text-justify mb-3">{{ description.base }}</p>
+        <p class="italic text-justify mb-3  px-4 py-2 bg-neutral-50 rounded-2xl">{{ description.base }}</p>
         <div
-            v-for="(actionDescription, index) in description.actions"
+            v-for="(action, index) in description.actions"
             :key="index">
-            <SpellActions :actions="[actionDescription.action]" />
+            <SpellActions :actions="[action.action]" />
             <span>
-                    <strong v-for="trait in actionDescription.traits"
+                    <strong v-for="trait in action.traits"
                     :key="trait" class="ml-1">({{ trait }})</strong>
-                {{ actionDescription.description }}
+                {{ action.description }}
             </span>
         </div>
     </p>

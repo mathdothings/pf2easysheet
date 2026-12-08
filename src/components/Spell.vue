@@ -68,6 +68,16 @@ const itHasDegreesOfSuccessOrFailure = computed(() => {
 
     return false;
 });
+
+const sortedTraditionsList = computed(() => {
+    if (!props.traditions.length) return null;
+    return [...props.traditions].sort((a, b) => a.localeCompare(b));
+});
+
+const sortedTagsList = computed(() => {
+    if (!props.tags.length) return null;
+    return [...props.tags].sort((a, b) => a.localeCompare(b));
+});
 </script>
 
 <template>
@@ -83,10 +93,12 @@ const itHasDegreesOfSuccessOrFailure = computed(() => {
             <ClassTag :source="source" />
         </div>
         <p class="font-bold text-xs flex gap-2 italic">
-            <span v-for="tradition in traditions">{{ tradition }}</span>
+            <span v-for="tradition in sortedTraditionsList">{{
+                tradition
+            }}</span>
         </p>
         <div class="flex flex-wrap gap-1 py-2">
-            <Tag v-for="tag in tags" :content="tag" />
+            <Tag v-for="tag in sortedTagsList" :content="tag" />
         </div>
         <Description :description="description" />
         <div class="flex flex-col items-start gap-1 text-xs">
