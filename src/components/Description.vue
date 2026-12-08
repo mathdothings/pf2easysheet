@@ -1,5 +1,4 @@
 <script setup>
-import { computed } from 'vue';
 import SpellActions from './SpellActions.vue';
 
 const props = defineProps({
@@ -8,18 +7,12 @@ const props = defineProps({
         required: true
     }
 });
-
-const content = computed(() =>
-    typeof props.description === 'string'
-        ? { base: props.description, actions: [] }
-        : props.description
-);
 </script>
 <template>
     <p class="text-sm">
-        <p class="italic text-justify mb-3">{{ content.base }}</p>
+        <p class="italic text-justify mb-3">{{ description.base }}</p>
         <div
-            v-for="(actionDescription, index) in content.actions"
+            v-for="(actionDescription, index) in description.actions"
             :key="index">
             <SpellActions :actions="[actionDescription.action]" />
             <span>

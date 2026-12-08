@@ -23,8 +23,9 @@ const spells = [
         defense: 'Reflexos básico',
         range: '9 metros',
         target: '1 ou 2 criaturas',
-        description:
-            'Um arco de relâmpago salta de um alvo para outro. Cada alvo sofre 2d4 de dano de eletricidade, com direito a um salvamento básico de Reflexos.',
+        description: {
+            base: 'Um arco de relâmpago salta de um alvo para outro. Cada alvo sofre 2d4 de dano de eletricidade, com direito a um salvamento básico de Reflexos.'
+        },
         heighteneds: [{ text: 'O dano aumenta em 1d4.', growth: 1 }],
         reference: 'Livro do Jogador p. 315'
     },
@@ -38,8 +39,9 @@ const spells = [
         defense: 'CA',
         range: 'toque',
         target: '1 criatura',
-        description:
-            'Você transforma temporariamente seu membro em um apêndice com garras. Faça um teste de ataque com magia corpo a corpo contra a CA do alvo. Se acertar, você causa 2d6 de dano cortante ou 2d6 de dano perfurante, além de 2 de dano persistente de sangramento. Com um sucesso crítico, você causa o dobro do dano, incluindo o de sangramento.',
+        description: {
+            base: 'Você transforma temporariamente seu membro em um apêndice com garras. Faça um teste de ataque com magia corpo a corpo contra a CA do alvo. Se acertar, você causa 2d6 de dano cortante ou 2d6 de dano perfurante, além de 2 de dano persistente de sangramento. Com um sucesso crítico, você causa o dobro do dano, incluindo o de sangramento.'
+        },
         heighteneds: [
             {
                 text: 'O dano aumenta em 1d6 e o dano persistente de sangramento em 1.',
@@ -70,8 +72,9 @@ const spells = [
         source: Classes.Druid,
         range: '36 metros',
         duration: 'até as suas próximas preparações diárias',
-        description:
-            'Você cria um orbe de luz que emite luz forte em um raio de 6 metros (e luz fraca pelos próximos 6 metros), na cor que você quiser. Se criar a luz no mesmo espaço de uma criatura voluntária, você pode anexar a luz a ela, fazendo com que o orbe flutue perto dessa cria- tura enquanto esta se mover. Você pode Sustentar esta Magia para mover a luz até 18 metros; você pode anexá-la ou desanexá-la de uma criatura como parte desse movimento. Você pode Dispensar esta magia. Se você Conjurar esta Magia enquanto já tiver quatro magias luz ativas, precisará escolher uma das já existentes para encerrar.',
+        description: {
+            base: 'Você cria um orbe de luz que emite luz forte em um raio de 6 metros (e luz fraca pelos próximos 6 metros), na cor que você quiser. Se criar a luz no mesmo espaço de uma criatura voluntária, você pode anexar a luz a ela, fazendo com que o orbe flutue perto dessa cria- tura enquanto esta se mover. Você pode Sustentar esta Magia para mover a luz até 18 metros; você pode anexá-la ou desanexá-la de uma criatura como parte desse movimento. Você pode Dispensar esta magia. Se você Conjurar esta Magia enquanto já tiver quatro magias luz ativas, precisará escolher uma das já existentes para encerrar.'
+        },
         heighteneds: [
             {
                 text: 'O orbe emite luz forte em um raio de 18 metros (e luz fraca pelos próximos 18 metros).',
@@ -88,8 +91,9 @@ const spells = [
         tags: ['Concentração', 'Detecção', 'Manuseio', 'Truque'],
         source: Classes.Druid,
         area: 'emanação de 9 metros',
-        description:
-            'Você emite um pulso que registra a presença de magia. Isso só indi- ca a presença ou ausência de magia. É possível optar por ignorar a magia da qual se tem plena consciência, como as de itens mágicos e magias contínuas suas e dos seus aliados. Você detecta magias de ilusão apenas se o efeito dela for de um ranque menor do que o de detectar magia. No entanto, itens que têm uma aura de ilusão, mas não têm aparência enganosa (como uma poção de invisibilidade) costumam ser detectados normalmente.',
+        description: {
+            base: 'Você emite um pulso que registra a presença de magia. Isso só indi- ca a presença ou ausência de magia. É possível optar por ignorar a magia da qual se tem plena consciência, como as de itens mágicos e magias contínuas suas e dos seus aliados. Você detecta magias de ilusão apenas se o efeito dela for de um ranque menor do que o de detectar magia. No entanto, itens que têm uma aura de ilusão, mas não têm aparência enganosa (como uma poção de invisibilidade) costumam ser detectados normalmente.'
+        },
         heighteneds: [
             {
                 text: 'Você descobre o ranque ou nível do efeito mágico mais poderoso que a magia detectar, ao critério do Mestre.',
