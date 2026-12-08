@@ -122,7 +122,7 @@ const sortedTagsList = computed(() => {
             </p>
             <p v-if="area"><span class="font-bold">Área</span> {{ area }}</p>
             <p v-if="target">
-                <span class="font-bold">Alvo</span> {{ target }}
+                <span class="font-bold">Alvos</span> {{ target }}
             </p>
             <p v-if="duration">
                 <span class="font-bold">Duração</span> {{ duration }}

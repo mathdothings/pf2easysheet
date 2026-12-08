@@ -260,6 +260,71 @@ const spells = [
         range: '18 metros',
         target: 'criatura acionadora',
         duration: '1 minuto'
+    },
+    {
+        name: 'Bons Ventos',
+        actions: [Actions.TwoActions],
+        level: SpellLevel.SpellLevelOne,
+        traditions: ['Arcana', 'Primal'],
+        tags: ['Ar', 'Concentração', 'Manuseio'],
+        source: Classes.Druid,
+        description: {
+            base: 'O vento às suas costas o empurra em busca de novos horizontes. Você recebe +3 metros de bônus de estado na sua Velocidade.'
+        },
+        duration: '1 hora'
+    },
+    {
+        name: 'Carga de Formiga',
+        actions: [Actions.TwoActions],
+        level: SpellLevel.SpellLevelOne,
+        traditions: ['Arcana', 'Primal'],
+        tags: ['Concentração', 'Manuseio'],
+        source: Classes.Druid,
+        description: {
+            base: 'Você reforça o sistema músculo esquelético do alvo para aguentar mais peso. O alvo pode carregar 3 Volumes a mais do que o normal antes de ficar sobrecarregado e até um máximo de 6 Volumes a mais.'
+        },
+        range: 'toque',
+        target: '1 criatura',
+        duration: '8 horas'
+    },
+    {
+        name: 'Cativar',
+        actions: [Actions.TwoActions],
+        level: SpellLevel.SpellLevelOne,
+        traditions: ['Arcana', 'Ocultista', 'Primal'],
+        tags: [
+            'Concentração',
+            'Emoção',
+            'Incapacitação',
+            'Manuseio',
+            'Mental',
+            'Sutil'
+        ],
+        source: Classes.Druid,
+        description: {
+            base: 'Para o alvo, suas palavras são como mel e seu rosto parece banhado por uma névoa feita de sonhos. Ele precisa fazer um salvamento de Vontade, com +4 de bônus de circunstância se você ou seus aliados o ameaçaram ou usaram ações hostis recentemente contra ele. Você pode Dispensar esta magia. Se você usar qualquer ação hostil contra o alvo, esta magia se encerra. Quando ela se encerrar, o alvo não necessariamente percebe que foi cativado, a menos que a amizade dele com você ou as ações que você o convenceu a tomar entrem em conflito com expectativas que ele tem, o que significa que você poderia potencialmente convencer o alvo a continuar sendo seu amigo por meios mundanos.'
+        },
+        range: '9 metros',
+        target: '1 criatura',
+        duration: '1 hora',
+        defense: 'Vontade',
+        criticalSuccess:
+            'O alvo não é afetado e percebe que você tentou cativá-lo.',
+        success:
+            'O alvo não é afetado, mas pensa que sua magia foi algo inofensivo em vez de cativar, a menos que ele a identifique (ver “Identificando magias”, p. 303).',
+        fail: 'A atitude do alvo em relação a você fica amistosa. Se ela já for amistosa, torna-se prestativa. Ela não pode usar ações hostis contra você.',
+        criticalFail:
+            'A atitude do alvo em relação a você fica prestativa e ele não pode usar ações hostis contra você.',
+        heighteneds: [
+            {
+                text: 'A magia dura até as suas próximas preparações diárias.',
+                growth: 4
+            },
+            {
+                text: 'A magia dura até as suas próximas preparações diárias e você pode visar até 10 criaturas.',
+                growth: 8
+            }
+        ]
     }
 ];
 const traits = [];
