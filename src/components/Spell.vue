@@ -98,12 +98,13 @@ const sortedTagsList = computed(() => {
                 </div>
                 <SpellLevelTag :level="level" />
             </div>
-            <ClassTag :source="source" />
         </div>
-        <p class="font-bold text-xs flex gap-2 italic">
-            <span v-for="tradition in sortedTraditionsList">{{
-                tradition
-            }}</span>
+        <p class="font-bold text-xs flex gap-1">
+            <span
+                v-for="tradition in sortedTraditionsList"
+                class="text-red-900 border px-2 rounded-2xl"
+                >{{ tradition }}</span
+            >
         </p>
         <div class="flex flex-wrap gap-1 py-2">
             <Tag v-for="tag in sortedTagsList" :content="tag" />
@@ -149,6 +150,9 @@ const sortedTagsList = computed(() => {
             v-for="heightened in heighteneds"
             :text="heightened.text"
             :growth="heightened.growth" />
-        <Reference :reference="reference" />
+        <div class="flex items-center justify-between mt-2">
+            <ClassTag :source="source" />
+            <Reference :reference="reference" />
+        </div>
     </div>
 </template>

@@ -108,44 +108,6 @@ const spells = [
         reference: 'Livro do Jogador p. 330'
     },
     {
-        name: 'Curar',
-        actions: [Actions.OneAction, Actions.TwoActions, Actions.ThreeActions],
-        level: SpellLevel.SpellLevelOne,
-        traditions: ['Divina', 'Primal'],
-        tags: ['Cura', 'Manuseio', 'Vitalidade'],
-        source: Classes.Druid,
-        description: {
-            base: 'Você canaliza a energia vital para curar os vivos ou ferir os mortos-vivos. Se o alvo for uma criatura viva voluntária, você recupera 1d8 PVs dela. Se o alvo for um morto-vivo, você causa 1d8 de dano vital, com direito a um teste básico de Fortitude. A quantidade de ações que você gastar ao Conjurar esta Magia determina alvos, distância, área e outros parâmetros.',
-            actions: [
-                {
-                    action: Actions.OneAction,
-                    description: 'Esta magia tem distância de toque.'
-                },
-                {
-                    action: Actions.TwoActions,
-                    traits: ['concentração'],
-                    description:
-                        'Esta magia tem 9 metros de distância. Se você estiver curando uma criatura viva, aumente os PVs restaurados em 8.'
-                },
-                {
-                    action: Actions.ThreeActions,
-                    traits: ['concentração'],
-                    description:
-                        'Você dispersa energia vital em uma emanação de 9 metros. Isso tem como alvo todas as criaturas vivas e mortas-vivas que estiverem na área.'
-                }
-            ]
-        },
-        range: 'varia',
-        target: '1 criatura viva voluntária ou 1 criatura morta-viva',
-        heighteneds: [
-            {
-                text: 'A quantidade de cura ou dano aumenta em 1d8, e a cura extra para a versão de 2 ações aumenta em 8.',
-                growth: 1
-            }
-        ],
-        reference: 'Livro do Jogador p. 330'
-    },
-    {
         name: 'Agredir com Detritos',
         actions: [Actions.TwoActions],
         level: SpellLevel.SpellLevelOne,
@@ -168,7 +130,7 @@ const spells = [
         fail: 'A criatura sofre o dano inteiro e é empurrada 1,5 metro para longe de você.',
         criticalFail:
             'A criatura sofre o dobro do dano e é empurrada 3 metros para longe de você.',
-        reference: 'Livro do Jogador p. 330'
+        reference: 'Livro do Jogador p. 314'
     },
     {
         name: 'Alarme',
@@ -189,7 +151,8 @@ const spells = [
                 text: 'Você pode especificar um acionamento para quais tipos de criaturas soam a magia alarme, conforme descrito em Determinando acionamentos, na página 303.',
                 growth: 3
             }
-        ]
+        ],
+        reference: 'Livro do Jogador p. 314'
     },
     {
         name: 'Arma Rúnica',
@@ -213,7 +176,8 @@ const spells = [
                 text: 'A arma é +3 impactante superior.',
                 growth: 9
             }
-        ]
+        ],
+        reference: 'Livro do Jogador p. 315'
     },
     {
         name: 'Armadura Mística',
@@ -243,7 +207,8 @@ const spells = [
                 text: 'O bônus de item na CA aumenta para +3 e você recebe +3 de bônus de item em testes de salvamento',
                 growth: 10
             }
-        ]
+        ],
+        reference: 'Livro do Jogador p. 316'
     },
     {
         name: 'Bolha de Ar',
@@ -259,7 +224,8 @@ const spells = [
             'Uma criatura que estiver dentro da distância entra em um ambiente em que não consegue respirar.',
         range: '18 metros',
         target: 'criatura acionadora',
-        duration: '1 minuto'
+        duration: '1 minuto',
+        reference: 'Livro do Jogador p. 319'
     },
     {
         name: 'Bons Ventos',
@@ -271,7 +237,8 @@ const spells = [
         description: {
             base: 'O vento às suas costas o empurra em busca de novos horizontes. Você recebe +3 metros de bônus de estado na sua Velocidade.'
         },
-        duration: '1 hora'
+        duration: '1 hora',
+        reference: 'Livro do Jogador p. 320'
     },
     {
         name: 'Carga de Formiga',
@@ -285,7 +252,8 @@ const spells = [
         },
         range: 'toque',
         target: '1 criatura',
-        duration: '8 horas'
+        duration: '8 horas',
+        reference: 'Livro do Jogador p. 321'
     },
     {
         name: 'Cativar',
@@ -324,7 +292,135 @@ const spells = [
                 text: 'A magia dura até as suas próximas preparações diárias e você pode visar até 10 criaturas.',
                 growth: 8
             }
-        ]
+        ],
+        reference: 'Livro do Jogador p. 322'
+    },
+    {
+        name: 'Convocar Animal',
+        actions: [Actions.ThreeActions],
+        level: SpellLevel.SpellLevelOne,
+        traditions: ['Arcana', 'Primal'],
+        tags: ['Concentração', 'Convocação', 'Manuseio'],
+        source: Classes.Druid,
+        description: {
+            base: 'Você conjura uma criatura para lutar por você. Ela precisa ter o traço animal e nível -1.'
+        },
+        range: '9 metros',
+        duration: 'sustentada por até 1 minuto',
+        heighteneds: [
+            { text: 'Conforme listado no traço convocação (p. 325).' }
+        ],
+        reference: 'Livro do Jogador p. 325'
+    },
+    {
+        name: 'Convocar Fada',
+        actions: [Actions.ThreeActions],
+        level: SpellLevel.SpellLevelOne,
+        traditions: ['Ocultista', 'Primal'],
+        tags: ['Concentração', 'Convocação', 'Manuseio'],
+        source: Classes.Druid,
+        description: {
+            base: 'Você conjura uma criatura para lutar por você. Ela precisa ter otraço fada e nível -1.'
+        },
+        range: '9 metros',
+        duration: 'sustentada por até 1 minuto',
+        heighteneds: [
+            { text: 'Conforme listado no traço convocação (p. 325).' }
+        ],
+        reference: 'Livro do Jogador p. 326'
+    },
+    {
+        name: 'Convocar Planata ou Fungo',
+        actions: [Actions.ThreeActions],
+        level: SpellLevel.SpellLevelOne,
+        traditions: ['Primal'],
+        tags: ['Concentração', 'Convocação', 'Manuseio'],
+        source: Classes.Druid,
+        description: {
+            base: 'Você conjura uma criatura para lutar por você. Ela precisa ter o traço fungo ou planta e nível -1.'
+        },
+        range: '9 metros',
+        duration: 'sustentada por até 1 minuto',
+        heighteneds: [
+            { text: 'Conforme listado no traço convocação (p. 325).' }
+        ],
+        reference: 'Livro do Jogador p. 326'
+    },
+    {
+        name: 'Corpo Rúnico',
+        actions: [Actions.ThreeActions],
+        level: SpellLevel.SpellLevelOne,
+        traditions: ['Arcana', 'Divina', 'Ocultista', 'Primal'],
+        tags: ['Concentração', 'Manuseio'],
+        source: Classes.Druid,
+        description: {
+            base: 'Runas brilhantes surgem no corpo do alvo. Todos os ataques desarmados dele tornam-se ataques desarmados +1 impactantes, recebendo +1 de bônus de item nos testes de ataque e aumentando a quantidade de dados de dano para dois.'
+        },
+        range: 'toque',
+        target: '1 criatura voluntária',
+        duration: '1 minuto',
+        heighteneds: [
+            {
+                text: 'Os ataques desarmados são +2 impactantes maior.',
+                growth: 6
+            },
+            {
+                text: 'Os ataques desarmados são +3 impactantes superior.',
+                growth: 9
+            }
+        ],
+        reference: 'Livro do Jogador p. 327'
+    },
+    {
+        name: 'Criar Água',
+        actions: [Actions.ThreeActions],
+        level: SpellLevel.SpellLevelOne,
+        traditions: ['Arcana', 'Divina', 'Primal'],
+        tags: ['Água', 'Concentração', 'Manuseio'],
+        source: Classes.Druid,
+        description: {
+            base: 'Ao colocar suas mãos em concha, água começa a fluir delas. Você cria 8 litros de água. Se ninguém beber, ela evapora após 1 dia.'
+        },
+        range: '0 metro',
+        reference: 'Livro do Jogador p. 327'
+    },
+    {
+        name: 'Curar',
+        actions: [Actions.OneAction, Actions.TwoActions, Actions.ThreeActions],
+        level: SpellLevel.SpellLevelOne,
+        traditions: ['Divina', 'Primal'],
+        tags: ['Cura', 'Manuseio', 'Vitalidade'],
+        source: Classes.Druid,
+        description: {
+            base: 'Você canaliza a energia vital para curar os vivos ou ferir os mortos-vivos. Se o alvo for uma criatura viva voluntária, você recupera 1d8 PVs dela. Se o alvo for um morto-vivo, você causa 1d8 de dano vital, com direito a um teste básico de Fortitude. A quantidade de ações que você gastar ao Conjurar esta Magia determina alvos, distância, área e outros parâmetros.',
+            actions: [
+                {
+                    action: Actions.OneAction,
+                    description: 'Esta magia tem distância de toque.'
+                },
+                {
+                    action: Actions.TwoActions,
+                    traits: ['concentração'],
+                    description:
+                        'Esta magia tem 9 metros de distância. Se você estiver curando uma criatura viva, aumente os PVs restaurados em 8.'
+                },
+                {
+                    action: Actions.ThreeActions,
+                    traits: ['concentração'],
+                    description:
+                        'Você dispersa energia vital em uma emanação de 9 metros. Isso tem como alvo todas as criaturas vivas e mortas-vivas que estiverem na área.'
+                }
+            ]
+        },
+        range: 'varia',
+        target: '1 criatura viva voluntária ou 1 criatura morta-viva',
+        heighteneds: [
+            {
+                text: 'A quantidade de cura ou dano aumenta em 1d8, e a cura extra para a versão de 2 ações aumenta em 8.',
+                growth: 1
+            }
+        ],
+        reference: 'Livro do Jogador p. 330'
     }
 ];
 const traits = [];

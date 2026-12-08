@@ -9,7 +9,7 @@ defineProps({
 <template>
     <p class="text-xs">
         <span class="text-justify font-bold italic"
-            >Elevada (+{{ growth }}) </span
-        >{{ text }}
+            >Elevada<span v-if="growth">(+{{ growth }})</span></span
+        ><span class="ml-1">{{ text }}</span>
     </p>
 </template>

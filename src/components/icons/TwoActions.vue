@@ -1,5 +1,5 @@
 <template>
     <img
         src="/src/assets/two-actions-image.png"
-        class="size-6 min-w-6 min-h-5" />
+        class="w-7 h-5 min-w-7 min-h-5" />
 </template>
