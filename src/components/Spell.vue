@@ -8,6 +8,7 @@ import { computed } from 'vue';
 import SpellLevelTag from './SpellLevelTag.vue';
 import Reference from './Reference.vue';
 import SpellActions from './SpellActions.vue';
+import SpellTradition from './SpellTradition.vue';
 
 const props = defineProps({
     name: String,
@@ -17,7 +18,7 @@ const props = defineProps({
     },
     traditions: Array,
     source: String,
-    description: String,
+    description: Object,
     level: String,
     tags: Array,
     trigger: {
@@ -99,13 +100,7 @@ const sortedTagsList = computed(() => {
             </div>
             <SpellLevelTag :level="level" />
         </div>
-        <p class="font-bold text-xs flex gap-1">
-            <span
-                v-for="tradition in sortedTraditionsList"
-                class="text-red-900 border px-2 rounded-2xl"
-                >{{ tradition }}</span
-            >
-        </p>
+        <SpellTradition :traditions-list="sortedTraditionsList" />
         <div class="flex flex-wrap gap-1 py-2">
             <Tag v-for="tag in sortedTagsList" :content="tag" />
         </div>
