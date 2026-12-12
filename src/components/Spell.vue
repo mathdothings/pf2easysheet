@@ -91,6 +91,9 @@ const sortedTagsList = computed(() => {
 
 <template>
     <div class="border border-neutral-200 p-3 rounded-2xl">
+        <div class="mb-2">
+            <ClassTag :source="source" />
+        </div>
         <div class="flex items-center justify-between mb-2">
             <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center justify-center gap-1">
@@ -145,8 +148,7 @@ const sortedTagsList = computed(() => {
             v-for="heightened in heighteneds"
             :text="heightened.text"
             :growth="heightened.growth" />
-        <div class="flex items-center justify-between mt-2">
-            <ClassTag :source="source" />
+        <div class="flex items-center justify-end mt-2">
             <Reference :reference="reference" />
         </div>
     </div>

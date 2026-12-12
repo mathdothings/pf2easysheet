@@ -6,7 +6,7 @@ const props = defineProps({
     source: { type: String, required: true }
 });
 
-const { style } = useClassStyle(props.source, props.color);
+const { style } = useClassStyle(props.source);
 </script>
 
 <template>
